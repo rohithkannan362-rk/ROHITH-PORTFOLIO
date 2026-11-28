@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* ───────────── Pastel Couture tokens ───────────── */
+:root {
+  --blush: #ffd6e0;
+  --peach: #ffe5d0;
+  --butter: #fff4c9;
+  --mint: #cff5e7;
+  --sky: #cde7ff;
+  --lavender: #e3d9ff;
+  --lilac: #c9b8ff;
+  --champagne: #d9b98a;
+
+  --bg: #fbefef;
+  --text: #2a1f3d;
+  --muted: #6e6385;
+  --accent: #7b61c9;
+  --rule: rgb(42 31 61 / 0.12);
+
+  --glass-bg: linear-gradient(135deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.26));
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-shadow: 0 30px 80px -30px rgb(74 48 120 / 0.32), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --holo: linear-gradient(115deg, #ffd6e0, #e3d9ff 22%, #cde7ff 40%, #cff5e7 58%, #fff4c9 76%, #ffd6e0);
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pearl: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --margin: clamp(18px, 4vw, 64px);
+  --gutter: clamp(16px, 2vw, 32px);
+
+  --fs-hero: clamp(68px, 14.5vw, 260px);
+  --fs-d1: clamp(46px, 7.4vw, 136px);
+  --fs-d2: clamp(34px, 4.6vw, 84px);
+  --fs-h3: clamp(24px, 2.2vw, 38px);
+  --fs-lg: clamp(17px, 1.3vw, 21px);
+  --fs-body: clamp(15px, 1vw, 17px);
+  --fs-mono: clamp(10.5px, 0.72vw, 12px);
+  color-scheme: light;
+}
+
+:root[data-theme="moon"] {
+  --bg: #120e24;
+  --text: #f6f0ff;
+  --muted: #b6a9d4;
+  --accent: #c9b8ff;
+  --rule: rgb(255 255 255 / 0.14);
+  --glass-bg: linear-gradient(135deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04));
+  --glass-border: rgb(255 255 255 / 0.18);
+  --glass-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ───────────── Base ───────────── */
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+body {
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: clip;
+  transition: background-color 0.6s var(--ease-pearl), color 0.6s var(--ease-pearl);
+}
+::selection {
+  background: var(--lilac);
+  color: #2a1f3d;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ───────────── Type ───────────── */
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display-hero {
+  font-family: var(--font-serif);
+  font-size: var(--fs-hero);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+}
+.display-1 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-d1);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+.display-2 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-d2);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.h3 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.lead {
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.muted {
+  color: var(--muted);
+}
+.serif em,
+.display-hero em,
+.display-1 em,
+.display-2 em,
+.h3 em {
+  font-style: italic;
+}
+
+/* iridescent text: holographic foil that slowly drifts */
+.holo-text {
+  background: linear-gradient(100deg, #7b61c9, #e47aa6 30%, #6aa9e6 55%, #58c3a0 75%, #7b61c9);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holo-drift 9s linear infinite;
+}
+:root[data-theme="moon"] .holo-text {
+  background-image: linear-gradient(100deg, #ffd6e0, #e3d9ff 30%, #cde7ff 55%, #cff5e7 75%, #ffd6e0);
+}
+@keyframes holo-drift {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+/* ───────────── Layout ───────────── */
+.wrap {
+  padding-inline: var(--margin);
+}
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* ───────────── Glass ───────────── */
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border-radius: 28px;
+}
+.glass-sm {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 30px -14px rgb(74 48 120 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-radius: 999px;
+}
+:root[data-theme="moon"] .glass-sm {
+  box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+/* a holographic hairline that runs around a glass edge */
+.holo-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--holo);
+  background-size: 300% 100%;
+  animation: holo-drift 12s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-weight: 500;
+  transition: transform 0.25s var(--ease-silk), box-shadow 0.4s var(--ease-silk), background-color 0.4s;
+}
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: 0 18px 40px -16px rgb(74 48 120 / 0.55);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--holo);
+  background-size: 300% 100%;
+  z-index: -1;
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-silk);
+  animation: holo-drift 6s linear infinite;
+}
+.btn-primary:hover::after {
+  opacity: 0.9;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+.link-draw {
+  position: relative;
+  display: inline-block;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-silk);
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border: 1px solid var(--glass-border);
+  background: rgb(255 255 255 / 0.35);
+}
+:root[data-theme="moon"] .chip {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.dot-live {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #4fc59a;
+}
+.dot-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse 2.4s var(--ease-silk) infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.split-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* the DOM heading steps back once the particle name has formed in WebGL */
+.name-live [data-name-line] {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  background: none !important;
+}
+
+/* ───────────── Grain ───────────── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ───────────── Static sky (reduced motion / no WebGL) ───────────── */
+.static-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 50% at 20% 20%, var(--blush), transparent 70%),
+    radial-gradient(50% 50% at 85% 30%, var(--lavender), transparent 70%),
+    radial-gradient(60% 60% at 70% 85%, var(--sky), transparent 70%),
+    radial-gradient(50% 50% at 15% 80%, var(--mint), transparent 70%),
+    var(--peach);
+}
+:root[data-theme="moon"] .static-sky {
+  background:
+    radial-gradient(60% 50% at 20% 20%, #2a1b4a, transparent 70%),
+    radial-gradient(50% 50% at 85% 30%, #1b1436, transparent 70%),
+    radial-gradient(60% 60% at 70% 85%, #14213d, transparent 70%),
+    #120e24;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+}
+
+/* phones: cheaper frosted glass over the live canvas, a touch more opaque to compensate */
+@media (pointer: coarse) {
+  .glass {
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+    backdrop-filter: blur(10px) saturate(1.3);
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.74), rgb(255 255 255 / 0.48));
+  }
+  :root[data-theme="moon"] .glass {
+    background: linear-gradient(135deg, rgb(40 30 70 / 0.72), rgb(30 22 55 / 0.55));
+  }
+  .glass-sm {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}

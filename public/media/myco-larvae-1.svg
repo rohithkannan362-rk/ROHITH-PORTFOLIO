@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="35%" r="90%">
+      <stop offset="0" stop-color="#F4E7C5"/>
+      <stop offset="0.45" stop-color="#CFE3D6"/>
+      <stop offset="1" stop-color="#B9CDBE"/>
+    </radialGradient>
+    <radialGradient id="cell" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#FBF9F6"/>
+      <stop offset="0.55" stop-color="#F2D6D9" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#DCD5F2" stop-opacity="0.35"/>
+    </radialGradient>
+    <radialGradient id="core" cx="45%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#C6A66B" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#C6A66B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.1  0 0 0 0 0.14  0 0 0 0.09 0"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <g fill="none" stroke="#6B6472" stroke-opacity="0.22" stroke-width="1.2">
+    <path d="M-20 820 C 260 640, 420 900, 700 720 S 1180 520, 1620 640"/>
+    <path d="M-20 860 C 300 700, 460 960, 760 770 S 1220 580, 1620 700"/>
+    <path d="M200 -20 C 260 200, 120 380, 330 540 S 520 860, 460 1020"/>
+    <path d="M330 540 C 520 470, 620 520, 760 430 M 760 430 C 880 360, 980 380, 1110 300 M 1110 300 C 1230 230, 1300 120, 1420 -20"/>
+    <path d="M760 430 C 800 560, 900 620, 1020 640"/>
+  </g>
+  <g filter="url(#soft)" opacity="0.7">
+    <ellipse cx="1150" cy="340" rx="260" ry="200" fill="#DCD5F2"/>
+    <ellipse cx="420" cy="660" rx="300" ry="180" fill="#F2D6D9"/>
+  </g>
+  <g>
+    <circle cx="1060" cy="420" r="190" fill="url(#cell)"/>
+    <circle cx="1040" cy="400" r="70" fill="url(#core)"/>
+    <circle cx="1290" cy="640" r="110" fill="url(#cell)"/>
+    <circle cx="1280" cy="630" r="38" fill="url(#core)"/>
+    <circle cx="820" cy="700" r="70" fill="url(#cell)"/>
+    <circle cx="640" cy="330" r="46" fill="url(#cell)"/>
+    <circle cx="1410" cy="250" r="30" fill="url(#cell)"/>
+  </g>
+  <g fill="#1F1B24" fill-opacity="0.55" font-family="ui-monospace, Menlo, monospace" font-size="18" letter-spacing="2">
+    <text x="80" y="110">MYCO-LARVAE HYBRID WASTE CONVERTER</text>
+    <text x="80" y="140" fill-opacity="0.35">BSF LARVAE + FUNGI + IOT</text>
+  </g>
+  <rect width="1600" height="1000" filter="url(#grain)"/>
+</svg>

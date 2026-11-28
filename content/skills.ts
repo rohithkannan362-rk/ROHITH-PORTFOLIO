@@ -1,0 +1,26 @@
+export type Skill = { label: string; group: "build" | "ai" | "bio" | "product" };
+
+export const skills: Skill[] = [
+  { label: "React", group: "build" },
+  { label: "TypeScript", group: "build" },
+  { label: "Vite", group: "build" },
+  { label: "Node.js", group: "build" },
+  { label: "Firebase", group: "build" },
+  { label: "Supabase", group: "build" },
+  { label: "PostgreSQL", group: "build" },
+  { label: "Tailwind", group: "build" },
+  { label: "Framer Motion", group: "build" },
+  { label: "Python", group: "build" },
+  { label: "C / C++", group: "build" },
+  { label: "Git", group: "build" },
+  { label: "Gemini API", group: "ai" },
+  { label: "Groq", group: "ai" },
+  { label: "Prompt design", group: "ai" },
+  { label: "Clinical diagnostics", group: "bio" },
+  { label: "Nutritional biochemistry", group: "bio" },
+  { label: "Bioconversion", group: "bio" },
+  { label: "Molecular biology", group: "bio" },
+  { label: "Immunology", group: "bio" },
+  { label: "Product strategy", group: "product" },
+  { label: "Go-to-market", group: "product" },
+];
