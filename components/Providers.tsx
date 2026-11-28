@@ -34,7 +34,7 @@ export default function Providers({ children }: { children: ReactNode }) {
   // One-time environment setup: tier, motion preference, theme, sound, Lenis.
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const theme = (document.documentElement.dataset.theme as Theme) || "day";
+    const theme = (document.documentElement.dataset.theme as Theme) || "moon";
     scene.theme = theme === "moon" ? 1 : 0;
     useStore.getState().set({ reduced, tier: detectTier(), theme, sound: storedSound(), webgl: !reduced && hasWebGL() });
 

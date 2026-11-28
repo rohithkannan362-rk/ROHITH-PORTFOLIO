@@ -37,7 +37,7 @@ export const useStore = create<State>((set) => ({
   progress: 0,
   loaded: false,
   revealed: false,
-  theme: "day",
+  theme: "moon",
   sound: false,
   menuOpen: false,
   tier: "high",

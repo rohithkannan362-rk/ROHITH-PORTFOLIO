@@ -324,31 +324,6 @@ img {
   background: rgb(255 255 255 / 0.06);
 }
 
-.dot-live {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #4fc59a;
-}
-.dot-live::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: pulse 2.4s var(--ease-silk) infinite;
-}
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(3.2);
-    opacity: 0;
-  }
-}
 
 .split-line {
   padding-bottom: 0.08em;

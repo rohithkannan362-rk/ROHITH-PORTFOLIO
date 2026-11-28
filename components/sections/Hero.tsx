@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useStore } from "@/lib/store";
-import { useLocalTime } from "@/hooks/useLocalTime";
 import { scrollToTarget } from "@/lib/lenis";
 import { playTick } from "@/lib/sound";
 import { site } from "@/content/site";
@@ -39,7 +38,6 @@ function Roles() {
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const time = useLocalTime(site.timeZone);
   const revealed = useStore((s) => s.revealed);
   const nameLive = useStore((s) => s.nameLive);
   const webgl = useStore((s) => s.webgl);
@@ -61,26 +59,22 @@ export default function Hero() {
 
   return (
     <section ref={root} id="top" data-island="hero" className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-24 pb-28 text-center wrap">
-      <p data-hero-in className="glass-sm mono mb-8 inline-flex items-center gap-3 px-4 py-2">
-        <span className="dot-live" aria-hidden />
-        {site.available ? "Available for work and collaborations" : site.title}
-      </p>
-
-      <h1 data-hero-name aria-label={site.name} className={`display-hero select-none ${nameLive ? "name-live" : ""}`}>
-        <span className="block overflow-hidden pb-[0.04em]">
-          <span data-name-line className="block">
-            {site.first}
-          </span>
-        </span>
-        <span className="block overflow-hidden pb-[0.06em]">
-          <span data-name-line className="block italic">
-            {site.last}
-          </span>
+      {/* one horizontal line; each word is a [data-name-line] span the particle sampler reads */}
+      <h1
+        data-hero-name
+        aria-label={site.heroName}
+        className={`select-none overflow-hidden whitespace-nowrap pb-[0.08em] font-serif text-[clamp(44px,12.4vw,224px)] leading-[0.95] tracking-[-0.04em] ${nameLive ? "name-live" : ""}`}
+      >
+        <span data-name-line className="inline-block">
+          {site.first}
+        </span>{" "}
+        <span data-name-line className="inline-block italic">
+          {site.last} S
         </span>
       </h1>
 
       <p data-hero-in className="lead mt-8 max-w-[34ch] text-balance [text-shadow:0_0_18px_var(--bg),0_0_36px_var(--bg)]">
-        <Roles /> <span className="muted">based in {site.city}.</span>
+        <Roles />
         <br />
         {site.positioning}
       </p>
@@ -102,23 +96,13 @@ export default function Hero() {
         </a>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between pb-6 wrap">
-        <div data-hero-in className="mono flex flex-col items-start gap-1 text-left">
-          <span className="muted">{site.city}, IN</span>
-          <span className="tabular-nums">
-            {time || "--:--:--"} {site.tzLabel}
-          </span>
-        </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center pb-6 wrap">
         <div data-hero-in className="mono flex flex-col items-center gap-3">
           <span className="muted">Scroll to fly</span>
           <span className="relative block h-12 w-px overflow-hidden" style={{ background: "var(--rule)" }}>
             <span className="absolute inset-0" style={{ background: "var(--text)", animation: "drip 2.4s var(--ease-pearl) infinite" }} />
           </span>
           <style>{`@keyframes drip { 0% { transform: translateY(-100%) } 60%, 100% { transform: translateY(100%) } }`}</style>
-        </div>
-        <div data-hero-in className="mono hidden flex-col items-end gap-1 text-right sm:flex">
-          <span className="muted">Portfolio</span>
-          <span>© {new Date().getFullYear()}</span>
         </div>
       </div>
     </section>

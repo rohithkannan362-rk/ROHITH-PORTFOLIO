@@ -29,8 +29,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Applies the stored theme before first paint so there is no flash.
-const themeScript = `try{var t=localStorage.getItem('pearl-theme');if(t==='moon'||t==='day')document.documentElement.dataset.theme=t;}catch(e){}`;
+// Moonlight is the default; a stored choice (from the toggle) wins. Runs before first paint.
+const themeScript = `try{var t=localStorage.getItem('iris-theme');if(t==='moon'||t==='day')document.documentElement.dataset.theme=t;}catch(e){}`;
 
 const personLd = {
   "@context": "https://schema.org",
@@ -47,7 +47,7 @@ const personLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="day" className={`${serif.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="moon" className={`${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />

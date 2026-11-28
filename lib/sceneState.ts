@@ -19,7 +19,7 @@ export const scene = {
   /** scroll velocity in px / frame from Lenis */
   velocity: 0,
   /** 0 day → 1 moonlight, tweened */
-  theme: 0,
+  theme: 1,
   /** clock time of the last click ripple */
   rippleAt: -100,
   /** clock time when the easter egg fired */

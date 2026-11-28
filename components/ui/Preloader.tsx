@@ -5,16 +5,18 @@ import { gsap } from "@/lib/gsap";
 import { useStore } from "@/lib/store";
 import { scene } from "@/lib/sceneState";
 import { getLenis } from "@/lib/lenis";
+import { site } from "@/content/site";
 
 /**
- * "Germination": a seed of light in the middle of the screen, a counter tied to real
- * readiness (fonts, the WebGL chunk and first frames, the first project images). When the
- * world is ready the veil lifts, the seed grows and the glass iris blooms open.
+ * Signature loader: the name is written in a fine outline, then fills with a holographic
+ * sheen from left to right as the site really loads (fonts, WebGL chunk and first frames,
+ * first images). When ready, the name lifts and blurs away and the world blooms in behind.
  */
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
-  const counter = useRef<HTMLSpanElement>(null);
-  const ring = useRef<SVGCircleElement>(null);
+  const fill = useRef<HTMLSpanElement>(null);
+  const pct = useRef<HTMLSpanElement>(null);
+  const line = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = root.current!;
@@ -39,32 +41,39 @@ export default function Preloader() {
     });
 
     const paint = () => {
-      if (counter.current) counter.current.textContent = String(Math.round(shown.v)).padStart(3, "0");
-      if (ring.current) ring.current.style.strokeDashoffset = String(1 - shown.v / 100);
+      const v = shown.v;
+      if (fill.current) fill.current.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      if (line.current) line.current.style.transform = `scaleX(${v / 100})`;
+      if (pct.current) pct.current.textContent = `${String(Math.round(v)).padStart(2, "0")}%`;
     };
+
+    // the outline draws itself in first
+    gsap.fromTo(el.querySelector("[data-outline]"), { opacity: 0, letterSpacing: "0.04em", filter: "blur(8px)" }, { opacity: 1, letterSpacing: "-0.04em", filter: "blur(0px)", duration: 1.4, ease: "silk" });
+    gsap.fromTo(el.querySelectorAll("[data-pre-meta]"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.9, delay: 0.4, ease: "silk" });
 
     const finish = () => {
       if (finished) return;
       finished = true;
       const st = useStore.getState();
+      const done = () => {
+        useStore.getState().set({ loaded: true, revealed: true });
+        getLenis()?.start();
+      };
       if (st.reduced || !st.webgl) {
         scene.intro = 1;
-        st.set({ loaded: true, revealed: true });
-        getLenis()?.start();
+        done();
         gsap.to(el, { opacity: 0, duration: 0.5, onComplete: () => gsap.set(el, { display: "none" }) });
         return;
       }
       gsap
         .timeline()
-        .to(shown, { v: 100, duration: 0.45, ease: "power2.out", onUpdate: paint })
-        .to(el.querySelector("[data-veil]"), { opacity: 0, duration: 1.1, ease: "silk" }, 0.1)
-        .to(el.querySelectorAll("[data-pre-ui]"), { opacity: 0, scale: 0.9, filter: "blur(10px)", duration: 0.7, ease: "pearl" }, 0.35)
-        .to(scene, { intro: 1, duration: 2.2, ease: "pearl" }, 0.2)
-        .add(() => {
-          useStore.getState().set({ loaded: true, revealed: true });
-          getLenis()?.start();
-        }, 1.1)
-        .set(el, { display: "none" }, 1.4);
+        .to(shown, { v: 100, duration: 0.5, ease: "power2.out", onUpdate: paint })
+        .to(el.querySelector("[data-name]"), { yPercent: -35, scale: 1.08, opacity: 0, filter: "blur(14px)", duration: 1.1, ease: "pearl" }, 0.55)
+        .to(el.querySelectorAll("[data-pre-meta]"), { opacity: 0, y: -10, duration: 0.5, ease: "pearl" }, 0.55)
+        .to(el.querySelector("[data-veil]"), { opacity: 0, duration: 1.3, ease: "silk" }, 0.75)
+        .to(scene, { intro: 1, duration: 2.2, ease: "pearl" }, 0.7)
+        .add(done, 1.4)
+        .set(el, { display: "none" }, 2.1);
     };
 
     const tick = () => {
@@ -72,12 +81,10 @@ export default function Preloader() {
       const st = useStore.getState();
       const needCanvas = st.webgl && !st.reduced;
       const real = parts.fonts * 0.25 + parts.images * 0.3 + (needCanvas ? parts.canvas : 1) * 0.45;
-      const target = Math.min(99, Math.max(real * 100, Math.min(elapsed / 2.4, 1) * 90));
-      shown.v += (target - shown.v) * 0.1;
+      const target = Math.min(99, Math.max(real * 100, Math.min(elapsed / 2.6, 1) * 90));
+      shown.v += (target - shown.v) * 0.08;
       paint();
-      // the seed starts to grow as soon as the canvas exists
-      if (needCanvas && parts.canvas) scene.intro = Math.min(scene.intro + 0.003, 0.14);
-      if ((real >= 0.999 && elapsed > 1.1) || elapsed > (needCanvas ? 4 : 0.8)) {
+      if ((real >= 0.999 && elapsed > 1.6) || elapsed > (needCanvas ? 4.5 : 1)) {
         gsap.ticker.remove(tick);
         finish();
       }
@@ -91,30 +98,27 @@ export default function Preloader() {
 
   return (
     <div ref={root} className="fixed inset-0 z-[90] flex items-center justify-center" aria-live="polite" aria-label="Loading">
-      <div data-veil className="absolute inset-0" style={{ background: "radial-gradient(60% 60% at 50% 50%, color-mix(in oklab, var(--bg) 70%, transparent), var(--bg))" }} />
-      <div data-pre-ui className="relative flex flex-col items-center gap-6">
-        <div className="relative h-[150px] w-[150px]">
-          <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90">
-            <circle cx="50" cy="50" r="46" fill="none" stroke="var(--rule)" strokeWidth="0.6" />
-            <circle ref={ring} cx="50" cy="50" r="46" fill="none" stroke="url(#holo)" strokeWidth="1.2" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
-            <defs>
-              <linearGradient id="holo" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stopColor="#E47AA6" />
-                <stop offset="0.5" stopColor="#7B61C9" />
-                <stop offset="1" stopColor="#58C3A0" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <div
-            className="absolute inset-[38%] rounded-full"
-            style={{ background: "radial-gradient(circle at 35% 30%, #fff, #ffd6e0 40%, #c9b8ff 75%, #cde7ff)", boxShadow: "0 0 40px 10px rgb(201 184 255 / .6)", animation: "seed 2.4s var(--ease-pearl) infinite alternate" }}
-          />
-          <style>{`@keyframes seed { from { transform: scale(.82) } to { transform: scale(1.12) } }`}</style>
+      <div data-veil className="absolute inset-0" style={{ background: "var(--bg)" }} />
+      <div className="relative flex flex-col items-center px-5">
+        <div data-name className="relative whitespace-nowrap font-serif text-[clamp(40px,9vw,150px)] leading-none tracking-[-0.04em]">
+          {/* fine outline */}
+          <span data-outline aria-hidden className="block" style={{ color: "transparent", WebkitTextStroke: "1px color-mix(in oklab, var(--text) 55%, transparent)" }}>
+            {site.first} <em>{site.last} S</em>
+          </span>
+          {/* holographic fill, revealed left to right by load progress */}
+          <span ref={fill} aria-hidden className="holo-text absolute inset-0 block" style={{ clipPath: "inset(0 100% 0 0)" }}>
+            {site.first} <em>{site.last} S</em>
+          </span>
+          <span className="sr-only">Loading {site.heroName}</span>
         </div>
-        <span className="serif text-[44px] leading-none tabular-nums">
-          <span ref={counter}>000</span>
-        </span>
-        <span className="mono muted">Growing the garden</span>
+        <div className="mt-8 flex w-[min(320px,70vw)] items-center gap-4">
+          <span data-pre-meta className="relative block h-px flex-1 overflow-hidden" style={{ background: "var(--rule)" }}>
+            <span ref={line} className="absolute inset-0 origin-left" style={{ background: "var(--holo)", transform: "scaleX(0)" }} />
+          </span>
+          <span ref={pct} data-pre-meta className="mono muted w-10 text-right tabular-nums">
+            00%
+          </span>
+        </div>
       </div>
     </div>
   );

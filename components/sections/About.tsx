@@ -7,8 +7,8 @@ import { useStore } from "@/lib/store";
 import { site } from "@/content/site";
 import Reveal, { rich } from "@/components/ui/Reveal";
 
-/** A holographic trading-card portrait that tilts toward the pointer, with foil shine. */
-function HoloCard() {
+/** The portrait, shown as it is, in a soft glass frame that tilts gently toward the pointer. */
+function Portrait() {
   const card = useRef<HTMLDivElement>(null);
   const reduced = useStore((s) => s.reduced);
 
@@ -16,42 +16,17 @@ function HoloCard() {
     const el = card.current;
     if (!el || reduced) return;
     const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    gsap.to(el, { rotateY: (x - 0.5) * 22, rotateX: (0.5 - y) * 18, duration: 0.6, ease: "silk" });
-    el.style.setProperty("--mx", `${x * 100}%`);
-    el.style.setProperty("--my", `${y * 100}%`);
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    gsap.to(el, { rotateY: x * 8, rotateX: -y * 6, duration: 0.8, ease: "silk" });
   };
   const leave = () => card.current && gsap.to(card.current, { rotateY: 0, rotateX: 0, duration: 1, ease: "silk" });
 
   return (
-    <div className="[perspective:1100px]" onPointerMove={move} onPointerLeave={leave} data-cursor="Hello">
-      <div
-        ref={card}
-        className="glass holo-edge relative aspect-[4/5] w-full overflow-hidden p-3 [transform-style:preserve-3d]"
-        style={{ borderRadius: 32 }}
-      >
-        <div className="relative h-full w-full overflow-hidden rounded-[24px]">
+    <div className="[perspective:1200px]" onPointerMove={move} onPointerLeave={leave}>
+      <div ref={card} className="glass p-2.5" style={{ borderRadius: 30 }}>
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px]">
           <Image src="/media/portrait.png" alt={`Portrait of ${site.fullName}`} fill sizes="(max-width: 768px) 80vw, 30vw" className="object-cover" />
-          {/* holographic foil */}
-          <div
-            aria-hidden
-            className="absolute inset-0 mix-blend-color-dodge opacity-50"
-            style={{
-              background:
-                "radial-gradient(circle at var(--mx,50%) var(--my,30%), rgb(255 255 255 / .55), transparent 40%), linear-gradient(115deg, transparent 20%, #ffd6e0 35%, #cde7ff 45%, #cff5e7 55%, #e3d9ff 65%, transparent 80%)",
-              backgroundSize: "100% 100%, 200% 200%",
-              backgroundPosition: "center, var(--mx,50%) var(--my,50%)",
-            }}
-          />
-          <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgb(42 31 61 / .55), transparent 45%)" }} />
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white [transform:translateZ(40px)]">
-            <div>
-              <p className="serif text-[28px] leading-none">{site.fullName}</p>
-              <p className="mono mt-2 opacity-80">{site.title}</p>
-            </div>
-            <span className="mono rounded-full border border-white/50 px-3 py-1">{site.city}</span>
-          </div>
         </div>
       </div>
     </div>
@@ -83,7 +58,7 @@ export default function About() {
     <section ref={root} id="about" data-island="about" aria-labelledby="about-title" className="relative flex min-h-[100svh] items-center py-28 wrap">
       <div className="grid-12 w-full items-center gap-y-12">
         <div data-about-card className="col-span-12 mx-auto w-full max-w-[420px] md:col-span-5 lg:col-span-4">
-          <HoloCard />
+          <Portrait />
         </div>
 
         <div className="col-span-12 md:col-span-7 lg:col-span-7 lg:col-start-6">
