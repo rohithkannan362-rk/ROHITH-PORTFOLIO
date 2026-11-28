@@ -172,8 +172,10 @@ export default function Sky() {
             col = mix(col, inkCol, a * mix(0.55, 0.8, uTheme));
             col += inkCol * a * 0.12 * uTheme;
             // gentle vignette toward the corners
-            float v = smoothstep(1.55, 0.35, length(p * vec2(0.62, 0.9)));
-            col *= mix(0.9, 1.0, v);
+            // vignette: deeper in daylight so the centre glows and the edges hold the frame
+            float v = smoothstep(1.6, 0.3, length(p * vec2(0.62, 0.9)));
+            col *= mix(mix(0.78, 0.9, uTheme), 1.0, v);
+            col = mix(col * 0.95, col, uTheme);
             gl_FragColor = vec4(col, 1.0);
             ${OUTPUT}
           }`,

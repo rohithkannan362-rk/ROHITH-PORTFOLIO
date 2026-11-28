@@ -30,15 +30,15 @@
   --lilac: #c9b8ff;
   --champagne: #d9b98a;
 
-  --bg: #fbefef;
-  --text: #2a1f3d;
-  --muted: #6e6385;
-  --accent: #7b61c9;
-  --rule: rgb(42 31 61 / 0.12);
+  --bg: #e9d3dc;
+  --text: #20162f;
+  --muted: #4f4466;
+  --accent: #6a4fbf;
+  --rule: rgb(32 22 47 / 0.18);
 
-  --glass-bg: linear-gradient(135deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.26));
-  --glass-border: rgb(255 255 255 / 0.75);
-  --glass-shadow: 0 30px 80px -30px rgb(74 48 120 / 0.32), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --glass-bg: linear-gradient(135deg, rgb(255 255 255 / 0.78), rgb(255 250 253 / 0.56));
+  --glass-border: rgb(255 255 255 / 0.85);
+  --glass-shadow: 0 34px 80px -28px rgb(52 30 90 / 0.38), 0 2px 6px rgb(52 30 90 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.95);
   --holo: linear-gradient(115deg, #ffd6e0, #e3d9ff 22%, #cde7ff 40%, #cff5e7 58%, #fff4c9 76%, #ffd6e0);
 
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
@@ -190,7 +190,8 @@ img {
 
 /* iridescent text: holographic foil that slowly drifts */
 .holo-text {
-  background: linear-gradient(100deg, #7b61c9, #e47aa6 30%, #6aa9e6 55%, #58c3a0 75%, #7b61c9);
+  /* deep jewel tones in daylight so the shimmer stays legible on pastel */
+  background: linear-gradient(100deg, #5a3db0, #b03f7c 30%, #3a6db5 55%, #24806a 75%, #5a3db0);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -317,8 +318,8 @@ img {
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 13px;
-  border: 1px solid var(--glass-border);
-  background: rgb(255 255 255 / 0.35);
+  border: 1px solid var(--rule);
+  background: rgb(255 255 255 / 0.55);
 }
 :root[data-theme="moon"] .chip {
   background: rgb(255 255 255 / 0.06);

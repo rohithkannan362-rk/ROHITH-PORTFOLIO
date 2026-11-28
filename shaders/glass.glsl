@@ -23,7 +23,10 @@ vec3 glassShade(vec3 N, vec3 V, vec2 screen, float thickness, float strength) {
 
   vec3 col = mix(behind * 1.06, refl, 0.25 + 0.35 * fres);
   col = mix(col, col * mix(vec3(1.0), irid, 0.55), 0.45 + 0.4 * fres);
-  col += mix(vec3(1.0), irid, 0.7) * fres * 0.32;
+  col += mix(vec3(1.0), irid, 0.7) * fres * 0.22;
+  // daylight: shade the glass toward ink-violet so it holds its form on a light sky
+  col *= mix(0.74 + 0.26 * NdV, 1.0, uTheme);
+  col = mix(col * vec3(0.92, 0.88, 0.97), col, uTheme);
   col += spec;
 
   // moonlight: glass becomes luminous neon silk

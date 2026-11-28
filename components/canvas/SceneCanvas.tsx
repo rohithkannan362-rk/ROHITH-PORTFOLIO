@@ -46,9 +46,19 @@ function Render() {
 
 function Effects({ tier }: { tier: "high" | "mid" }) {
   const offset = useMemo(() => new Vector2(0.0006, 0.0005), []);
+  const night = useStore((s) => s.theme === "moon");
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      <Bloom mipmapBlur resolutionScale={0.5} intensity={tier === "high" ? 0.4 : 0.28} luminanceThreshold={0.94} luminanceSmoothing={0.15} radius={0.6} />
+      <Bloom
+        // a bright pastel sky would bloom into haze, so daylight only lets true highlights glow
+        key={night ? "night" : "day"}
+        mipmapBlur
+        resolutionScale={0.5}
+        intensity={night ? (tier === "high" ? 0.4 : 0.28) : 0.18}
+        luminanceThreshold={night ? 0.94 : 1.05}
+        luminanceSmoothing={night ? 0.15 : 0.05}
+        radius={0.6}
+      />
       <ChromaticAberration offset={offset} radialModulation modulationOffset={0.4} blendFunction={BlendFunction.NORMAL} />
     </EffectComposer>
   );

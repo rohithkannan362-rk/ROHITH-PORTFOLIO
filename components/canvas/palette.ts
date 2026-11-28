@@ -24,12 +24,13 @@ export const PASTEL = {
  * hero → about → work → skills → journey → contact
  */
 export const ISLAND_SKY: [string, string, string, string][] = [
-  ["#FFD6E0", "#E3D9FF", "#FFE5D0", "#CDE7FF"], // hero: blush dawn
-  ["#E3D9FF", "#FFD6E0", "#CDE7FF", "#FFF4C9"], // about: lavender membrane
-  ["#CFF5E7", "#CDE7FF", "#E3D9FF", "#FFF4C9"], // work: mint garden
-  ["#CDE7FF", "#C9B8FF", "#CFF5E7", "#FFD6E0"], // skills: sky constellation
-  ["#FFE5D0", "#FFD6E0", "#FFF4C9", "#E3D9FF"], // journey: peach helix
-  ["#C9B8FF", "#FFD6E0", "#CDE7FF", "#CFF5E7"], // contact: lilac bloom
+  // deeper, couture pastels: rich enough that ink text and glass read clearly on them
+  ["#E7B3C6", "#C2B1EE", "#EFC2AC", "#B3CBEE"], // hero: rose dawn
+  ["#C6B5EE", "#E5B2C6", "#B1CAEC", "#E9D3A6"], // about: lavender membrane
+  ["#A9DCC8", "#AECDEE", "#C3B4EC", "#E6D3A8"], // work: mint garden
+  ["#AFCAEE", "#B19DEC", "#ADDCCA", "#E5B1C4"], // skills: sky constellation
+  ["#EDBFA4", "#E5B1C4", "#E9D0A0", "#C4B4EC"], // journey: peach helix
+  ["#B19DEC", "#E5B1C4", "#AECDEE", "#A9DCC8"], // contact: lilac bloom
 ];
 
 export const NIGHT_SKY: [string, string, string, string] = ["#1B1436", "#2A1B4A", "#14213D", "#2B1838"];

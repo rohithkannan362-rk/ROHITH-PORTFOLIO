@@ -36,7 +36,7 @@ const frag = /* glsl */ `
     // the helix lights up as you climb it
     float lit = smoothstep(vT + 0.03, vT - 0.01, uProgress);
     vec3 hue = 0.55 + 0.45 * cos(6.2831 * (vT * 1.4 + vec3(0.0, 0.33, 0.67)));
-    hue = mix(vec3(1.0), hue, 0.6);
+    hue = mix(vec3(1.0), hue, mix(0.85, 0.6, uTheme));
     col = mix(col * 0.85, col * 0.6 + hue * 0.75, lit);
     // milestone rungs burn brightest
     col += hue * lit * vKind * 0.6;
