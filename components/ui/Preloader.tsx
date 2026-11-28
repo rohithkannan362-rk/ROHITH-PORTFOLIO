@@ -100,7 +100,7 @@ export default function Preloader() {
     <div ref={root} className="fixed inset-0 z-[90] flex items-center justify-center" aria-live="polite" aria-label="Loading">
       <div data-veil className="absolute inset-0" style={{ background: "var(--bg)" }} />
       <div className="relative flex flex-col items-center px-5">
-        <div data-name className="relative whitespace-nowrap font-serif text-[clamp(34px,7.6vw,128px)] leading-none tracking-[-0.04em]">
+        <div data-name className="relative max-w-[92vw] text-center font-serif text-[clamp(30px,7.6vw,128px)] leading-[1.05] tracking-[-0.04em] text-balance sm:whitespace-nowrap">
           {/* fine outline */}
           <span data-outline aria-hidden className="block" style={{ color: "transparent", WebkitTextStroke: "1px color-mix(in oklab, var(--text) 55%, transparent)" }}>
             Welcome to my <em>portfolio</em>
