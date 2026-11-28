@@ -15,11 +15,18 @@ export const shared = {
   uAuroraTime: { value: 0 },
   uTheme: { value: 0 },
   uTrail: { value: null as Texture | null },
+  /** the aurora, rendered once per frame at low resolution and sampled by every surface */
+  uAuroraTex: { value: null as Texture | null },
   uResolution: { value: new Vector3(1, 1, 1) },
 };
 
-/** GLSL prelude for any fragment shader that wants aurora() and glassShade(). */
-export const GLASS_PRELUDE = `${noise}\n${aurora}\n${glass}\n`;
+/** GLSL prelude for fragment shaders that use glassShade() (samples the aurora texture). */
+export const GLASS_PRELUDE = `${glass}
+`;
+/** Full aurora generator, used only by the low-resolution aurora pass. */
+export const AURORA_SRC = `${noise}
+${aurora}
+`;
 export const NOISE = noise;
 
 /** sRGB → linear, then three's output conversion. Append to fragment shaders. */

@@ -17,7 +17,7 @@ import {
 } from "three";
 import { scene } from "@/lib/sceneState";
 import { useStore } from "@/lib/store";
-import { GLASS_PRELUDE, NOISE, OUTPUT, shared } from "./world";
+import { AURORA_SRC, NOISE, OUTPUT, shared } from "./world";
 import { islandColors, nightColors, v3 } from "./palette";
 
 const INKS = ["#FF9EC0", "#A99BFF", "#7FD3FF", "#86E6C4", "#FFC48F"].map(v3);
@@ -124,7 +124,35 @@ function useInkTrail(scale: number) {
 /** Full-screen pastel aurora behind everything, with the ink trail mixed in. */
 export default function Sky() {
   const tier = useStore((s) => s.tier);
+  const { size } = useThree();
   useInkTrail(tier === "low" ? 0.18 : 0.3);
+
+  // the aurora is smooth, so a quarter-resolution pass looks identical and costs ~1/16th
+  const [auroraRT, auroraScene, auroraCam] = useMemo(() => {
+    const rt = new WebGLRenderTarget(4, 4, { type: HalfFloatType, format: RGBAFormat, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false });
+    const m = new ShaderMaterial({
+      uniforms: { ...shared },
+      vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: /* glsl */ `
+        ${AURORA_SRC}
+        uniform vec3 uResolution;
+        varying vec2 vUv;
+        void main() {
+          vec2 p = (vUv - 0.5) * vec2(uResolution.x / uResolution.y, 1.0) * 2.0;
+          gl_FragColor = vec4(aurora(p), 1.0);
+        }`,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const s = new Scene();
+    s.add(new Mesh(new PlaneGeometry(2, 2), m));
+    return [rt, s, new OrthographicCamera(-1, 1, 1, -1, 0, 1)];
+  }, []);
+  useEffect(() => {
+    const k = tier === "low" ? 0.18 : 0.25;
+    auroraRT.setSize(Math.max(64, Math.round(size.width * k)), Math.max(64, Math.round(size.height * k)));
+  }, [size, tier, auroraRT]);
+  useEffect(() => () => auroraRT.dispose(), [auroraRT]);
 
   const mat = useMemo(
     () =>
@@ -132,12 +160,11 @@ export default function Sky() {
         uniforms: { ...shared },
         vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }`,
         fragmentShader: /* glsl */ `
-          ${GLASS_PRELUDE}
-          uniform sampler2D uTrail;
+          uniform sampler2D uTrail; uniform sampler2D uAuroraTex; uniform vec3 uResolution; uniform float uTheme;
           varying vec2 vUv;
           void main() {
             vec2 p = (vUv - 0.5) * vec2(uResolution.x / uResolution.y, 1.0) * 2.0;
-            vec3 col = aurora(p);
+            vec3 col = texture2D(uAuroraTex, vUv).rgb;
             // ink: saturated pastel dye, laid over the sky like silk in water
             vec4 ink = texture2D(uTrail, vUv);
             float a = clamp(ink.a, 0.0, 1.0);
@@ -172,6 +199,10 @@ export default function Sky() {
     shared.uAuroraTime.value = st.clock.elapsedTime;
     shared.uTheme.value = scene.theme;
     shared.uResolution.value.set(st.size.width, st.size.height, 1);
+    st.gl.setRenderTarget(auroraRT);
+    st.gl.render(auroraScene, auroraCam);
+    st.gl.setRenderTarget(null);
+    shared.uAuroraTex.value = auroraRT.texture;
   }, -1);
 
   return <mesh geometry={geo} material={mat} frustumCulled={false} renderOrder={-100} />;

@@ -8,9 +8,9 @@ import { getLenis } from "@/lib/lenis";
 import { site } from "@/content/site";
 
 /**
- * Signature loader: the name is written in a fine outline, then fills with a holographic
+ * Welcome loader: "Welcome to my portfolio" is written in a fine outline, then fills with a holographic
  * sheen from left to right as the site really loads (fonts, WebGL chunk and first frames,
- * first images). When ready, the name lifts and blurs away and the world blooms in behind.
+ * first images). When ready, the words lift and blur away and the world blooms in behind.
  */
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
@@ -100,16 +100,16 @@ export default function Preloader() {
     <div ref={root} className="fixed inset-0 z-[90] flex items-center justify-center" aria-live="polite" aria-label="Loading">
       <div data-veil className="absolute inset-0" style={{ background: "var(--bg)" }} />
       <div className="relative flex flex-col items-center px-5">
-        <div data-name className="relative whitespace-nowrap font-serif text-[clamp(40px,9vw,150px)] leading-none tracking-[-0.04em]">
+        <div data-name className="relative whitespace-nowrap font-serif text-[clamp(34px,7.6vw,128px)] leading-none tracking-[-0.04em]">
           {/* fine outline */}
           <span data-outline aria-hidden className="block" style={{ color: "transparent", WebkitTextStroke: "1px color-mix(in oklab, var(--text) 55%, transparent)" }}>
-            {site.first} <em>{site.last} S</em>
+            Welcome to my <em>portfolio</em>
           </span>
           {/* holographic fill, revealed left to right by load progress */}
           <span ref={fill} aria-hidden className="holo-text absolute inset-0 block" style={{ clipPath: "inset(0 100% 0 0)" }}>
-            {site.first} <em>{site.last} S</em>
+            Welcome to my <em>portfolio</em>
           </span>
-          <span className="sr-only">Loading {site.heroName}</span>
+          <span className="sr-only">Welcome to the portfolio of {site.heroName}. Loading.</span>
         </div>
         <div className="mt-8 flex w-[min(320px,70vw)] items-center gap-4">
           <span data-pre-meta className="relative block h-px flex-1 overflow-hidden" style={{ background: "var(--rule)" }}>

@@ -5,7 +5,7 @@ import { Canvas, advance, useFrame, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { EffectComposer, Bloom, ChromaticAberration } from "@react-three/postprocessing";
 import { BlendFunction } from "postprocessing";
-import { NoToneMapping, Vector2, Vector3 } from "three";
+import { Material, Mesh, NoToneMapping, ShaderMaterial, Texture, Vector2, Vector3 } from "three";
 import { gsap } from "@/lib/gsap";
 import { useStore } from "@/lib/store";
 import { scene } from "@/lib/sceneState";
@@ -48,7 +48,7 @@ function Effects({ tier }: { tier: "high" | "mid" }) {
   const offset = useMemo(() => new Vector2(0.0006, 0.0005), []);
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      <Bloom mipmapBlur intensity={tier === "high" ? 0.4 : 0.28} luminanceThreshold={0.94} luminanceSmoothing={0.15} radius={0.6} />
+      <Bloom mipmapBlur resolutionScale={0.5} intensity={tier === "high" ? 0.4 : 0.28} luminanceThreshold={0.94} luminanceSmoothing={0.15} radius={0.6} />
       <ChromaticAberration offset={offset} radialModulation modulationOffset={0.4} blendFunction={BlendFunction.NORMAL} />
     </EffectComposer>
   );
@@ -65,6 +65,30 @@ function TickerDriver() {
     gsap.ticker.add(tick);
     return () => gsap.ticker.remove(tick);
   }, [state]);
+  return null;
+}
+
+/**
+ * Compile every island's shaders and upload their textures up front. Three compiles a
+ * material the first time it is drawn, which froze the page as each island scrolled into
+ * view. Runs once, right after the far islands mount (before their frame loop hides them).
+ */
+function Precompile() {
+  const { gl, scene: s, camera } = useThree();
+  useEffect(() => {
+    const textures = new Set<Texture>();
+    s.traverse((o) => {
+      const m = (o as Mesh).material as Material | Material[] | undefined;
+      (Array.isArray(m) ? m : m ? [m] : []).forEach((mat) => {
+        const u = (mat as ShaderMaterial).uniforms;
+        if (u) Object.values(u).forEach((v) => v?.value instanceof Texture && textures.add(v.value));
+        const map = (mat as Material & { map?: Texture | null }).map;
+        if (map) textures.add(map);
+      });
+    });
+    textures.forEach((t) => gl.initTexture(t));
+    gl.compileAsync(s, camera).catch(() => gl.compile(s, camera));
+  }, [gl, s, camera]);
   return null;
 }
 
@@ -88,7 +112,7 @@ export default function SceneCanvas() {
   const tier = useStore((s) => s.tier);
   const later = useLater();
   const degraded = useStore((s) => s.degraded);
-  const dpr: [number, number] = degraded ? [1, 1] : tier === "high" ? [1, 1.75] : tier === "mid" ? [1, 1.5] : [1, 1.35];
+  const dpr: [number, number] = degraded ? [1, 1] : tier === "high" ? [1, 1.5] : tier === "mid" ? [1, 1.25] : [1, 1.2];
   const heroAt = useMemo(() => new Vector3().copy(ANCHORS[0]), []);
   const fx = !degraded && tier !== "low";
 
@@ -100,7 +124,8 @@ export default function SceneCanvas() {
         eventSource={document.getElementById("app") ?? undefined}
         eventPrefix="client"
         camera={{ fov: 38, position: [0, 0, 8.5], near: 0.1, far: 80 }}
-        gl={{ antialias: tier !== "low", alpha: false, powerPreference: "high-performance", stencil: false }}
+        // the composer renders off-screen on the high tier, so native MSAA would only cost time there
+        gl={{ antialias: tier === "mid", alpha: false, powerPreference: "high-performance", stencil: false, depth: true }}
         onCreated={({ gl }) => {
           gl.toneMapping = NoToneMapping;
         }}
@@ -114,16 +139,16 @@ export default function SceneCanvas() {
         <Iris island={0} kind="hero" position={heroAt} scale={1.18} />
         <NameParticles />
         {later && (
-          <>
+          // one boundary so the project textures have loaded before Precompile runs
+          <Suspense fallback={null}>
             <Membrane />
-            <Suspense fallback={null}>
-              <Garden />
-            </Suspense>
+            <Garden />
             <Molecule />
             <Helix />
             <Portal />
             <Petals />
-          </>
+            <Precompile />
+          </Suspense>
         )}
         {fx ? <Effects tier={tier === "high" ? "high" : "mid"} /> : <Render />}
       </Canvas>
