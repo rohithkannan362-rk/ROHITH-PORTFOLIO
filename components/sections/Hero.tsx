@@ -5,6 +5,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { useStore } from "@/lib/store";
 import { scrollToTarget } from "@/lib/lenis";
 import { playTick } from "@/lib/sound";
+import { scene } from "@/lib/sceneState";
 import { site } from "@/content/site";
 
 function Roles() {
@@ -58,12 +59,12 @@ export default function Hero() {
   );
 
   return (
-    <section ref={root} id="top" data-island="hero" className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-24 pb-28 text-center wrap">
+    <section ref={root} id="top" data-island="hero" className="relative flex min-h-[100svh] flex-col pt-[92px] pb-6 wrap">
       {/* one horizontal line; each word is a [data-name-line] span the particle sampler reads */}
       <h1
         data-hero-name
         aria-label={site.heroName}
-        className={`select-none overflow-hidden whitespace-nowrap pb-[0.08em] font-serif text-[clamp(44px,12.4vw,224px)] leading-[0.95] tracking-[-0.04em] ${nameLive ? "name-live" : ""}`}
+        className={`mx-auto select-none overflow-hidden whitespace-nowrap pb-[0.08em] text-center font-serif text-[clamp(40px,9.4vw,172px)] leading-[0.95] tracking-[-0.04em] ${nameLive ? "name-live" : ""}`}
       >
         <span data-name-line className="inline-block">
           {site.first}
@@ -73,36 +74,50 @@ export default function Hero() {
         </span>
       </h1>
 
-      <p data-hero-in className="lead mt-8 max-w-[34ch] text-balance [text-shadow:0_0_18px_var(--bg),0_0_36px_var(--bg)]">
-        <Roles />
-        <br />
-        {site.positioning}
-      </p>
-
-      <div data-hero-in className="mt-10 flex flex-wrap items-center justify-center gap-3">
+      {/* the stage: kept clear so the 3D flower blooms here, fully visible; touching it sends a ripple */}
+      <div data-iris-slot className="relative mx-auto my-2 w-full flex-1 min-h-[36vh]">
         <button
           type="button"
-          data-magnetic="0.3"
-          className="btn btn-primary"
+          aria-label="Touch the flower"
+          data-cursor="Touch"
+          className="absolute top-1/2 left-1/2 aspect-square h-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full"
           onClick={() => {
+            scene.rippleAt = scene.time;
             playTick();
-            scrollToTarget("#work", { duration: 2.2 });
           }}
-        >
-          Explore my work
-        </button>
-        <a href={site.resume} target="_blank" data-magnetic="0.3" className="btn glass-sm">
-          Download résumé
-        </a>
+        />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-center pb-6 wrap">
-        <div data-hero-in className="mono flex flex-col items-center gap-3">
+      <div className="grid items-end gap-6 text-center md:grid-cols-[1fr_auto_1fr] md:text-left">
+        <p data-hero-in className="lead mx-auto max-w-[36ch] text-balance md:mx-0">
+          <Roles />
+          <br />
+          <span className="muted">{site.positioning}</span>
+        </p>
+
+        <div data-hero-in className="mono hidden flex-col items-center gap-3 md:flex">
           <span className="muted">Scroll to fly</span>
           <span className="relative block h-12 w-px overflow-hidden" style={{ background: "var(--rule)" }}>
             <span className="absolute inset-0" style={{ background: "var(--text)", animation: "drip 2.4s var(--ease-pearl) infinite" }} />
           </span>
           <style>{`@keyframes drip { 0% { transform: translateY(-100%) } 60%, 100% { transform: translateY(100%) } }`}</style>
+        </div>
+
+        <div data-hero-in className="flex flex-wrap items-center justify-center gap-3 md:justify-end">
+          <button
+            type="button"
+            data-magnetic="0.3"
+            className="btn btn-primary"
+            onClick={() => {
+              playTick();
+              scrollToTarget("#work", { duration: 2.2 });
+            }}
+          >
+            Explore my work
+          </button>
+          <a href={site.resume} target="_blank" data-magnetic="0.3" className="btn glass-sm">
+            Download résumé
+          </a>
         </div>
       </div>
     </section>

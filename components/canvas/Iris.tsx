@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import {
   AdditiveBlending,
   BufferAttribute,
@@ -11,8 +11,11 @@ import {
   InstancedBufferAttribute,
   InstancedMesh,
   PlaneGeometry,
+  Plane,
+  Raycaster,
   ShaderMaterial,
   SphereGeometry,
+  Vector2,
   Vector3,
 } from "three";
 import { scene } from "@/lib/sceneState";
@@ -28,6 +31,9 @@ type Props = {
   /** "hero" opens with the loader; "portal" opens as the camera arrives */
   kind: "hero" | "portal";
 };
+
+/** diameter of the fully open flower at scale 1 (outer petals + curl), in world units */
+const FLOWER_D = 3.7;
 
 const RINGS = [
   { count: 7, len: 1.0 },
@@ -157,6 +163,28 @@ export default function Iris({ island, position, scale = 1, kind }: Props) {
   const group = useRef<Group>(null);
   const petals = useRef<InstancedMesh>(null);
   const live = useRef({ open: 0, w: 0, lx: 0, ly: 0 });
+  const { camera } = useThree();
+  const slot = useRef<HTMLElement | null>(null);
+  const fit = useMemo(() => ({ ray: new Raycaster(), ndc: new Vector2(), plane: new Plane(new Vector3(0, 0, 1), -position.z), a: new Vector3(), b: new Vector3(), base: scale }), [position.z, scale]);
+
+  /** hero: centre the flower on the DOM stage and size it to fit, so layout stays in CSS */
+  const fitToSlot = (g: Group) => {
+    if (!slot.current?.isConnected) slot.current = document.querySelector<HTMLElement>("[data-iris-slot]");
+    const el = slot.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const hit = (x: number, y: number, out: Vector3) => {
+      fit.ndc.set((x / vw) * 2 - 1, -(y / vh) * 2 + 1);
+      fit.ray.setFromCamera(fit.ndc, camera);
+      return fit.ray.ray.intersectPlane(fit.plane, out);
+    };
+    if (!hit(r.left, r.top, fit.a) || !hit(r.right, r.bottom, fit.b)) return;
+    g.position.set((fit.a.x + fit.b.x) / 2, (fit.a.y + fit.b.y) / 2, position.z);
+    const size = Math.min(Math.abs(fit.a.y - fit.b.y), Math.abs(fit.b.x - fit.a.x));
+    fit.base = (size * 1.14) / FLOWER_D;
+  };
 
   const count = RINGS.reduce((n, r) => n + r.count, 0);
   const geo = useMemo(() => {
@@ -280,8 +308,9 @@ export default function Iris({ island, position, scale = 1, kind }: Props) {
     uniforms.uGlow.value = 0.2 + ripple * 1.5 + (kind === "portal" ? 0.4 : 0);
     stamenMat.uniforms.uPx.value = st.viewport.dpr;
 
+    if (kind === "hero") fitToSlot(g);
     const seed = kind === "hero" ? Math.max(0.12, scene.intro) : 1;
-    g.scale.setScalar(scale * seed * (0.85 + 0.15 * L.w) * (1 + ripple * 0.04));
+    g.scale.setScalar((kind === "hero" ? fit.base : scale) * seed * (0.85 + 0.15 * L.w) * (1 + ripple * 0.04));
     // the flower turns its face toward the visitor
     g.rotation.set(-L.ly * 0.32, L.lx * 0.42, 0);
   });

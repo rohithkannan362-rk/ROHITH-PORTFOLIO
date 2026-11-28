@@ -27,7 +27,7 @@ vec3 glassShade(vec3 N, vec3 V, vec2 screen, float thickness, float strength) {
   col += spec;
 
   // moonlight: glass becomes luminous neon silk
-  vec3 night = behind * 0.6 + irid * fres * 1.1 + spec;
+  vec3 night = behind * 0.9 + irid * (0.16 + fres * 1.15) + spec;
   col = mix(col, night, uTheme);
   return col;
 }
