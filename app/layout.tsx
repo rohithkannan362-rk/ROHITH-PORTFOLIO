@@ -36,6 +36,7 @@ const personLd = {
   name: site.fullName,
   jobTitle: site.title,
   email: `mailto:${site.email}`,
+  telephone: "+918072493945",
   url: site.url,
   address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: "Tamil Nadu", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sethu Institute of Technology" },

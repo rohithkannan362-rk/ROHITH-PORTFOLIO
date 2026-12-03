@@ -64,7 +64,7 @@ export default function Work() {
 
   return (
     <section ref={root} id="work" data-island="work" aria-labelledby="work-title" className="relative">
-      <div ref={pin} className="relative flex h-[100svh] flex-col justify-between pt-24 pb-6 wrap">
+      <div ref={pin} className="relative flex h-[100svh] flex-col justify-between pt-20 pb-4 wrap sm:pt-24 sm:pb-6">
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="mono muted mb-4">Selected work · {String(projects.length).padStart(2, "0")} products</p>
@@ -89,20 +89,18 @@ export default function Work() {
           </button>
         )}
 
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div ref={info} className="glass holo-edge w-full p-6 sm:p-7 md:max-w-[520px]">
+        <div className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-end md:justify-between">
+          <div ref={info} className="glass holo-edge w-full p-4 sm:p-7 md:max-w-[520px]">
             <div data-swap className="mono muted flex items-center justify-between">
               <span>
                 {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")} · {p.year}
               </span>
-              <span>{p.role}</span>
+              <span className="hidden sm:inline">{p.role}</span>
             </div>
-            <h3 data-swap className="display-2 mt-3">
-              {p.title}
-            </h3>
-            <p data-swap className="muted mt-1">
-              {p.kind}
-            </p>
+            <div data-swap className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:mt-3 sm:block">
+              <h3 className="display-2 text-[clamp(28px,8vw,40px)] sm:text-[length:var(--fs-d2)]">{p.title}</h3>
+              <p className="muted text-[14px] sm:mt-1 sm:text-[length:inherit]">{p.kind}</p>
+            </div>
             <p data-swap className="mt-4 hidden sm:block">
               {p.summary}
             </p>
@@ -113,11 +111,11 @@ export default function Work() {
                 </li>
               ))}
             </ul>
-            <div data-swap className="mt-6 flex flex-wrap gap-3">
+            <div data-swap className="mt-3 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
               <button
                 type="button"
                 data-magnetic="0.25"
-                className="btn btn-primary"
+                className="btn btn-primary max-sm:px-[18px] max-sm:py-[10px] max-sm:text-[14px]"
                 onClick={() => {
                   playTick();
                   go(`/work/${p.slug}`);
@@ -126,21 +124,21 @@ export default function Work() {
                 View case study
               </button>
               {p.live && (
-                <a href={p.live} target="_blank" rel="noreferrer" className="btn glass-sm" data-magnetic="0.25">
+                <a href={p.live} target="_blank" rel="noreferrer" className="btn glass-sm max-sm:px-[18px] max-sm:py-[10px] max-sm:text-[14px]" data-magnetic="0.25">
                   Live site
                 </a>
               )}
             </div>
           </div>
 
-          <nav aria-label="Projects" className="flex gap-2 md:flex-col md:items-end">
+          <nav aria-label="Projects" className="flex justify-between gap-1 sm:justify-start sm:gap-2 md:flex-col md:items-end">
             {projects.map((pr, i) => (
               <button
                 key={pr.slug}
                 type="button"
                 onClick={() => focus(i)}
                 aria-current={i === active}
-                className={`mono rounded-full px-3 py-2 transition-all duration-500 ${i === active ? "glass-sm" : "opacity-75 hover:opacity-100"}`}
+                className={`mono min-h-[40px] min-w-[40px] rounded-full px-3 py-2 transition-all duration-500 ${i === active ? "glass-sm" : "opacity-75 hover:opacity-100"}`}
               >
                 <span className="md:hidden">{String(i + 1).padStart(2, "0")}</span>
                 <span className="hidden md:inline">

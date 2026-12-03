@@ -110,19 +110,33 @@ export default function Contact() {
       </div>
 
       <div className="wrap">
-        <div className="glass holo-edge mx-auto flex max-w-[980px] flex-col items-center gap-6 p-7 text-center sm:p-10">
+        <div className="glass holo-edge mx-auto flex max-w-[980px] flex-col items-center gap-6 px-5 py-8 text-center sm:p-10">
           <h2 id="contact-title" className="display-2">
             Have a product worth <em>building?</em>
           </h2>
           <p className="muted max-w-[52ch]">
             I&rsquo;m open to internships, freelance builds and early-stage collaborations in health-tech, AI and consumer products. I reply within a day.
           </p>
-          <button type="button" data-magnetic="0.2" data-cursor="Copy" onClick={copy} className="btn btn-primary max-w-full text-[clamp(15px,2.2vw,22px)]">
+          <button type="button" data-magnetic="0.2" data-cursor="Copy" onClick={copy} className="btn btn-primary w-full max-w-full justify-center px-5 text-[clamp(14px,4vw,22px)] sm:w-auto sm:px-6 sm:text-[clamp(15px,2.2vw,22px)]">
             <span className="truncate">{site.email}</span>
-            <span aria-hidden className="mono opacity-70">
+            <span aria-hidden className="mono hidden opacity-70 min-[400px]:inline">
               Copy
             </span>
           </button>
+          <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:justify-center">
+            <a href={site.phoneHref} className="btn glass-sm justify-center" data-magnetic="0.2" aria-label={`Call ${site.phone}`}>
+              <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+              </svg>
+              <span className="tabular-nums">{site.phone}</span>
+            </a>
+            <a href={site.whatsapp} target="_blank" rel="noreferrer" className="btn glass-sm justify-center" data-magnetic="0.2" aria-label={`Message ${site.phone} on WhatsApp`}>
+              <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.5-8.4z" />
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
           <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
             <li>
               <a href={`mailto:${site.email}`} className="link-draw">

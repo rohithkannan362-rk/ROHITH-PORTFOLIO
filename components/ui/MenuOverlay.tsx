@@ -92,9 +92,19 @@ export default function MenuOverlay() {
         ))}
       </ul>
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <a data-menu-meta href={`mailto:${site.email}`} className="link-draw text-[15px]">
-          {site.email}
-        </a>
+        <div className="flex flex-col gap-2">
+          <a data-menu-meta href={`mailto:${site.email}`} className="link-draw text-[15px]">
+            {site.email}
+          </a>
+          <div data-menu-meta className="flex gap-5">
+            <a href={site.phoneHref} className="link-draw text-[15px] tabular-nums">
+              {site.phone}
+            </a>
+            <a href={site.whatsapp} target="_blank" rel="noreferrer" className="link-draw text-[15px]">
+              WhatsApp
+            </a>
+          </div>
+        </div>
         <div className="flex gap-6">
           {site.socials.map((s) => (
             <a data-menu-meta key={s.label} href={s.href} target="_blank" rel="noreferrer" className="link-draw text-[15px]">

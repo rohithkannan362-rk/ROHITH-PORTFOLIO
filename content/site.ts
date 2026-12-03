@@ -10,6 +10,9 @@ export const site = {
   region: "Tamil Nadu, India",
   positioning: "I design and build health, nutrition and fitness products where life science meets modern software.",
   email: "rohithkannan362@gmail.com",
+  phone: "+91 80724 93945",
+  phoneHref: "tel:+918072493945",
+  whatsapp: "https://wa.me/918072493945",
   resume: "/resume.pdf",
   url: "https://rohith-portfolio-lovat-three.vercel.app",
   socials: [
