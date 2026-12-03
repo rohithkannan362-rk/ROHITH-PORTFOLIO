@@ -37,4 +37,10 @@ export const timeline: Milestone[] = [
     place: "Gym management SaaS, Madurai",
     text: "Owner, trainer and member worlds, billing, attendance and chat, plus the brand and the go-to-market.",
   },
+  {
+    when: "Oct 2026 –",
+    title: "AI-Native GTM Engineer, ThoughtSeed",
+    place: "Bangalore · Remote",
+    text: "AI-driven B2B outbound for Ecoled Europe: agent-built lead pipelines, cold-email infrastructure and campaigns sized for 40,000 leads.",
+  },
 ];

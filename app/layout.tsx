@@ -14,23 +14,21 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | Biotechnologist & Product Engineer`, template: `%s | ${site.name}` },
   description,
   authors: [{ name: site.fullName }],
-  keywords: ["Rohith Kannan", "biotechnology", "product engineer", "React developer", "Madurai", "NutriTamil", "OLIVA", "ELVARA"],
+  keywords: ["Rohith Kannan", "biotechnology", "product engineer", "React developer", "Madurai", "NutriTamil", "OLIVA", "ELVARA", "GTM engineer", "AI outbound", "lead generation"],
   openGraph: { type: "website", title: `${site.name} | ${site.title}`, description, url: "/", siteName: site.name },
   twitter: { card: "summary_large_image", title: site.name, description },
   alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E9D3DC" },
-    { media: "(prefers-color-scheme: dark)", color: "#120E24" },
-  ],
+  themeColor: "#120E24",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
 
 // Moonlight is the default; a stored choice (from the toggle) wins. Runs before first paint.
-const themeScript = `try{var t=localStorage.getItem('iris-theme');if(t==='moon'||t==='day')document.documentElement.dataset.theme=t;}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem('iris-theme-v2');if(t==='moon'||t==='day')document.documentElement.dataset.theme=t;}catch(e){}`;
 
 const personLd = {
   "@context": "https://schema.org",

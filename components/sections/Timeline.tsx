@@ -38,7 +38,7 @@ export default function Timeline() {
         <Reveal as="h2" id="journey-title" className="display-1">
           The <em>helix</em> so far
         </Reveal>
-        <p className="muted mx-auto mt-5 max-w-[48ch]">Every step from the lab bench to founding two companies, one rung at a time.</p>
+        <p className="muted mx-auto mt-5 max-w-[48ch]">Every step from the lab bench to founding two companies and running AI-driven outbound, one rung at a time.</p>
       </div>
 
       <ol data-journey-track className="relative mx-auto grid max-w-[1180px] gap-[28vh] pb-[10vh] [perspective:1200px]">

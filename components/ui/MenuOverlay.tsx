@@ -8,8 +8,9 @@ import { go } from "@/lib/transition";
 import { site } from "@/content/site";
 
 const LINKS = [
-  { id: "work", label: "Selected work" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "work", label: "Selected work" },
   { id: "skills", label: "Skills" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },

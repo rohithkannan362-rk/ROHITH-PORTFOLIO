@@ -11,7 +11,7 @@ export function applyTheme(next: Theme, origin?: { x: number; y: number }) {
     root.dataset.theme = next;
     useStore.getState().set({ theme: next });
     try {
-      localStorage.setItem("iris-theme", next);
+      localStorage.setItem("iris-theme-v2", next);
     } catch {}
   };
   gsap.to(scene, { theme: next === "moon" ? 1 : 0, duration: 1.1, ease: "pearl" });

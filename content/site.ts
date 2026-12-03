@@ -5,7 +5,7 @@ export const site = {
   last: "Kannan",
   heroName: "Rohith Kannan S",
   title: "Biotechnologist & Product Engineer",
-  roles: ["Biotechnologist", "Product Engineer", "Startup Founder", "AI Builder"],
+  roles: ["Biotechnologist", "Product Engineer", "AI-Native GTM Engineer", "Startup Founder"],
   city: "Madurai",
   region: "Tamil Nadu, India",
   positioning: "I design and build health, nutrition and fitness products where life science meets modern software.",
