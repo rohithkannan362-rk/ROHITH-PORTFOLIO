@@ -11,10 +11,10 @@ const description = `${site.fullName} is a ${site.title.toLowerCase()} in ${site
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Biotechnologist & Product Engineer`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | AI-Native GTM & Full-Stack Product Builder`, template: `%s | ${site.name}` },
   description,
   authors: [{ name: site.fullName }],
-  keywords: ["Rohith Kannan", "biotechnology", "product engineer", "React developer", "Madurai", "NutriTamil", "OLIVA", "ELVARA", "GTM engineer", "AI outbound", "lead generation"],
+  keywords: ["Rohith Kannan", "biotechnology", "product engineer", "React developer", "Madurai", "NutriTamil", "OLIVA", "ELVARA", "Uyiriva", "antimicrobial resistance", "GTM engineer", "AI outbound", "lead generation"],
   openGraph: { type: "website", title: `${site.name} | ${site.title}`, description, url: "/", siteName: site.name },
   twitter: { card: "summary_large_image", title: site.name, description },
   alternates: { canonical: "/" },
@@ -41,7 +41,7 @@ const personLd = {
   address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: "Tamil Nadu", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sethu Institute of Technology" },
   sameAs: site.socials.map((s) => s.href),
-  knowsAbout: ["Biotechnology", "React", "TypeScript", "Supabase", "Firebase", "Generative AI", "Product strategy"],
+  knowsAbout: ["Go-to-market strategy", "B2B lead generation", "Cold email deliverability", "AI agents", "Biotechnology", "React", "TypeScript", "Supabase", "Firebase", "Generative AI", "Product strategy"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

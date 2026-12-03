@@ -24,13 +24,14 @@ export default function Experience() {
         <header className="mb-12 max-w-[760px] sm:mb-16">
           <p className="mono muted mb-4">Experience</p>
           <Reveal as="h2" id="experience-title" className="display-1">
-            Where I work <em>now</em>
+            Work that <em>ships</em>
           </Reveal>
           <p className="muted mt-5 max-w-[52ch]">
-            Turning AI agents into a working revenue engine: targeting, data, infrastructure and copy, owned end to end.
+            AI-native outbound at ThoughtSeed, and cinematic client websites as a freelance developer.
           </p>
         </header>
 
+        <div className="grid gap-16 sm:gap-20">
         {experience.map((r) => (
           <article key={r.id} aria-labelledby={`${r.id}-role`} className="grid gap-5">
             {/* Role summary */}
@@ -56,6 +57,7 @@ export default function Experience() {
             </div>
 
             {/* Impact */}
+            {r.impact && (
             <dl data-exp-card className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {r.impact.map((m) => (
                 <div key={m.label} className="glass flex flex-col justify-between gap-3 p-5 sm:p-6" style={{ borderRadius: 22 }}>
@@ -64,24 +66,29 @@ export default function Experience() {
                 </div>
               ))}
             </dl>
+            )}
 
             {/* Case study */}
             <div data-exp-card className="glass p-6 sm:p-9 lg:p-10">
-              <p className="mono muted">Case study</p>
-              <h4 className="h3 mt-3 max-w-[30ch]">{r.caseTitle}</h4>
+              <p className="mono muted">{r.caseTitle ? "Case study" : "Client work"}</p>
+              {r.caseTitle && <h4 className="h3 mt-3 max-w-[30ch]">{r.caseTitle}</h4>}
 
-              <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
-                <div className="lg:col-span-4">
-                  <p className="mono mb-3" style={{ color: "var(--accent)" }}>
-                    The challenge
-                  </p>
-                  <p>{r.challenge}</p>
-                </div>
+              <div className={`grid gap-8 lg:grid-cols-12 lg:gap-10 ${r.caseTitle ? "mt-8" : "mt-5"}`}>
+                {r.challenge && (
+                  <div className="lg:col-span-4">
+                    <p className="mono mb-3" style={{ color: "var(--accent)" }}>
+                      The challenge
+                    </p>
+                    <p>{r.challenge}</p>
+                  </div>
+                )}
 
-                <div className="lg:col-span-8">
-                  <p className="mono mb-3" style={{ color: "var(--accent)" }}>
-                    What I built
-                  </p>
+                <div className={r.challenge ? "lg:col-span-8" : "lg:col-span-12"}>
+                  {r.caseTitle && (
+                    <p className="mono mb-3" style={{ color: "var(--accent)" }}>
+                      What I built
+                    </p>
+                  )}
                   <ol className="grid gap-0">
                     {r.built.map((b, i) => (
                       <li key={b.title} className="grid grid-cols-[2.25rem_1fr] gap-x-3 border-t py-4 first:border-t-0 first:pt-0 sm:grid-cols-[3rem_1fr]" style={{ borderColor: "var(--rule)" }}>
@@ -109,6 +116,7 @@ export default function Experience() {
             </div>
           </article>
         ))}
+        </div>
       </div>
     </section>
   );

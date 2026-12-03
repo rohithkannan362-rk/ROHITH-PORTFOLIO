@@ -5,10 +5,10 @@ export type Role = {
   location: string;
   period: string;
   summary: string;
-  caseTitle: string;
-  challenge: string;
+  caseTitle?: string;
+  challenge?: string;
   built: { title: string; text: string }[];
-  impact: { value: string; label: string }[];
+  impact?: { value: string; label: string }[];
   stack: string[];
   tags: string[];
 };
@@ -16,9 +16,9 @@ export type Role = {
 export const experience: Role[] = [
   {
     id: "thoughtseed",
-    role: "AI-Native GTM Engineer",
-    company: "ThoughtSeed Pvt. Ltd.",
-    location: "Bangalore · Remote",
+    role: "AI-Native GTM & Lead Generation",
+    company: "ThoughtSeed Private Limited",
+    location: "Remote · Bengaluru",
     period: "Oct 2026 – Present",
     summary:
       "I run AI-driven B2B outbound for Ecoled Europe, a French LED-lighting manufacturer, from defining who to target to getting the first reply. I've built AI-agent lead pipelines, cold-email infrastructure and multi-step campaigns that can grow to 40,000 leads.",
@@ -55,5 +55,30 @@ export const experience: Role[] = [
     ],
     stack: ["lemlist", "AI agents (Claude, Kimi)", "Prompt engineering", "Google Sheets", "Excel", "SPF / DKIM / DMARC"],
     tags: ["GTM Engineering", "Lead Generation", "Outbound", "AI Automation", "B2B"],
+  },
+  {
+    id: "freelance",
+    role: "Freelance Web Developer",
+    company: "Independent",
+    location: "Madurai, Tamil Nadu",
+    period: "2026",
+    summary:
+      "Design and build cinematic, scroll-driven websites for clients, from WebGL product showrooms to studio sites, shipped on Vercel.",
+    built: [
+      {
+        title: "ELVARA",
+        text: "A scroll-driven 3D WebGL showroom (React Three Fiber, Three.js, GSAP, Lenis) for a compostable food-packaging film made from agricultural waste that changes colour as food spoils.",
+      },
+      {
+        title: "ARSH Construction",
+        text: "A cinematic website for an architecture and design-build firm (est. 2005), with a 180-frame scroll-driven construction time-lapse, a project film reel and a portfolio gallery using GSAP ScrollTrigger and Lenis.",
+      },
+      {
+        title: "Developer portfolio",
+        text: "A WebGL portfolio with a Three.js particle sculpture, an adaptive 1080p / 1440p / 4K hero video and scroll-driven animation.",
+      },
+    ],
+    stack: ["React Three Fiber", "Three.js", "GSAP ScrollTrigger", "Lenis", "Vercel"],
+    tags: ["Client work", "WebGL", "Scroll storytelling"],
   },
 ];

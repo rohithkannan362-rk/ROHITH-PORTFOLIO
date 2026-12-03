@@ -101,11 +101,11 @@ export default function Work() {
               <h3 className="display-2 text-[clamp(28px,8vw,40px)] sm:text-[length:var(--fs-d2)]">{p.title}</h3>
               <p className="muted text-[14px] sm:mt-1 sm:text-[length:inherit]">{p.kind}</p>
             </div>
-            <p data-swap className="mt-4 hidden sm:block">
+            <p data-swap className="mt-4 hidden sm:line-clamp-3 [@media(max-height:820px)]:!hidden">
               {p.summary}
             </p>
-            <ul data-swap className="mt-4 hidden flex-wrap gap-2 sm:flex">
-              {p.tools.slice(0, 4).map((t) => (
+            <ul data-swap className="mt-4 hidden flex-wrap gap-2 sm:flex [@media(max-height:960px)]:!hidden">
+              {p.tools.slice(0, 3).map((t) => (
                 <li key={t} className="chip">
                   {t}
                 </li>

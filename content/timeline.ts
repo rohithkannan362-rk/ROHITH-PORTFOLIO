@@ -10,7 +10,7 @@ export const timeline: Milestone[] = [
   {
     when: "2023 – 2027",
     title: "B.Tech in Biotechnology",
-    place: "Sethu Institute of Technology, Kariapatti",
+    place: "Sethu Institute of Technology, Kariapatti · CGPA 7.7",
     text: "Molecular biology, immunology and human physiology, alongside NPTEL courses and a digital marketing certification.",
   },
   {
@@ -38,9 +38,21 @@ export const timeline: Milestone[] = [
     text: "Owner, trainer and member worlds, billing, attendance and chat, plus the brand and the go-to-market.",
   },
   {
+    when: "2026",
+    title: "Freelance web developer",
+    place: "ELVARA, ARSH Construction and a developer portfolio",
+    text: "Cinematic, scroll-driven client websites with WebGL, GSAP and Lenis, shipped on Vercel.",
+  },
+  {
+    when: "2026",
+    title: "Uyiriva, hospital AMR surveillance",
+    place: "Founder & full-stack engineer",
+    text: "Turns routine lab culture reports into a live antibiogram, resistance alerts and bedside antibiotic guidance.",
+  },
+  {
     when: "Oct 2026 –",
-    title: "AI-Native GTM Engineer, ThoughtSeed",
-    place: "Bangalore · Remote",
+    title: "AI-Native GTM & Lead Generation, ThoughtSeed",
+    place: "Remote · Bengaluru",
     text: "AI-driven B2B outbound for Ecoled Europe: agent-built lead pipelines, cold-email infrastructure and campaigns sized for 40,000 leads.",
   },
 ];

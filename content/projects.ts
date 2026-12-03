@@ -18,10 +18,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "uyiriva",
+    title: "Uyiriva",
+    kind: "Hospital AMR surveillance",
+    role: "Founder & full-stack engineer",
+    year: "2026",
+    summary:
+      "Turns the culture and sensitivity reports a hospital lab already produces into a live picture of antibiotic resistance: which drugs still work, where resistance is worst, and what to prescribe first.",
+    tools: ["Python analytics engine", "React", "TypeScript", "CLSI M39 / WHO GLASS", "LLM assistant", "Vercel"],
+    live: "https://uyiriva-amr.vercel.app",
+    cover: "/media/uyiriva-2.jpg",
+    media: ["/media/uyiriva-3.jpg", "/media/uyiriva-1.jpg"],
+    mobile: "/media/uyiriva-mobile.jpg",
+    tint: "#CFE8E0",
+    challenge:
+      "Hospital labs report every culture for one patient and then the data is forgotten. Building a local antibiogram by hand takes microbiologists days, so doctors often choose antibiotics from habit instead of local evidence, and rising resistance is spotted late.",
+    process: [
+      "Built an upload-clean-analyse pipeline: labs export Excel or CSV, the app normalises names, drops \"no growth\" reports and counts each patient's organism once, following CLSI M39.",
+      "Wrote a Python engine for resistance rates, significance tests, monthly trends and 6-month forecasts, checked by 65 automated tests.",
+      "Designed 13 pages for every role: an overview of the six WHO priority resistance types against India's national data, a colour-coded antibiogram and heatmap, ward and ICU hotspots, testing patterns and automatic alerts with an e-mail digest.",
+      "Added stewardship tools: a plain-English \"Ask Uyiriva\" assistant, an empiric guide ranked by WHO AWaRe group, and a phone-sized bedside card with the top three antibiotics.",
+      "Shipped PDF and Excel reports plus a WHO GLASS export, grounded in CLSI M39, WHO GLASS, AWaRe, the WHO priority pathogen list, EUCAST and Magiorakos.",
+    ],
+    outcome:
+      "Routine lab data becomes timely local evidence in seconds instead of days, helping doctors, microbiologists, infection-control and stewardship teams make better antibiotic choices. Live on phone and desktop and tested on synthetic and real hospital data.",
+  },
+  {
     slug: "elvara",
     title: "ELVARA",
     kind: "Material innovation showroom",
-    role: "Concept, research & build",
+    role: "Freelance developer · client build",
     year: "2026",
     summary:
       "A compostable food film made from agricultural waste that changes colour as food spoils, presented as a scroll-driven, interactive showroom.",
@@ -40,6 +66,31 @@ export const projects: Project[] = [
     ],
     outcome:
       "A showroom that lets a visitor understand the lignin-cellulose film, its indicator layer and its closed loop from agro-waste back to soil in a few minutes, without a lab.",
+  },
+  {
+    slug: "fitzone",
+    title: "FITZONE",
+    kind: "Gym management & payments platform",
+    role: "Full-stack engineer",
+    year: "2026",
+    summary:
+      "Member and admin portals, a full payment flow and automated fee reminders for a gym, built on Supabase and covered by 12 Playwright test suites.",
+    tools: ["React", "TypeScript", "Supabase Edge Functions", "PostgreSQL", "Tailwind CSS", "Playwright"],
+    live: "https://fit-zone-7d3n.vercel.app",
+    cover: "/media/fitzone-1.jpg",
+    media: ["/media/fitzone-2.jpg", "/media/fitzone-3.jpg"],
+    mobile: "/media/fitzone-mobile.jpg",
+    tint: "#D4E6F1",
+    challenge:
+      "Members needed to browse packages, buy and renew memberships, and pay by UPI, while staff needed full control without exposing anyone else's data.",
+    process: [
+      "Built member and admin portals with Supabase Auth (including OAuth), role-based routing and profile storage, backed by 11 versioned SQL migrations.",
+      "Implemented the payment flow: order creation, webhook handling, an atomic payment-success transaction and manual UPI verification, plus PDF receipts with jsPDF.",
+      "Wrote an automated fee-reminder engine on Supabase Edge Functions.",
+      "Wrote 12 Playwright end-to-end suites (auth, payments, admin verification, mobile, edge cases) and fixed production deep-link routing on Vercel.",
+    ],
+    outcome:
+      "A secure, typed, full-stack platform where members manage their own plans and owners see everything in one place.",
   },
   {
     slug: "nutritamil",
@@ -68,13 +119,13 @@ export const projects: Project[] = [
   },
   {
     slug: "adolescent-health",
-    title: "Adolescent Health",
-    kind: "Clinical management platform",
+    title: "Adolescent Health 360",
+    kind: "AI clinical screening platform",
     role: "Sole technical founder",
     year: "2026",
     summary:
-      "A hospital-facing platform with 26 features across 7 clinical modules, using AI for risk prediction and nutrition guidance.",
-    tools: ["React", "Firebase", "Firestore", "Groq AI"],
+      "Adolescent health screening, risk assessment and referral management across Tamil Nadu, with portals for clinicians, guardians, teens and administrators.",
+    tools: ["React", "Firebase Cloud Functions", "Firestore", "Groq LLM", "Recharts", "Tailwind CSS"],
     live: "https://adolescent-health-ai-lgwf.vercel.app",
     cover: "/media/adolescent-health-1.jpg",
     media: ["/media/adolescent-health-2.jpg", "/media/adolescent-health-3.jpg"],
@@ -85,10 +136,32 @@ export const projects: Project[] = [
     process: [
       "Mapped the clinical workflow into seven modules: screening, risk classification, well-being tracking, nutrition and more.",
       "Built 26 features in a single React front end backed by Firebase and Firestore.",
-      "Integrated Groq for risk prediction and personalised nutrition guidance.",
+      "Enforced role-based access with Firebase custom claims and Firestore security rules across the four portals.",
+      "Added a population-level analytics dashboard with Groq-powered insights for risk prediction and nutrition guidance.",
     ],
     outcome:
       "A complete product taken from concept to an AI-integrated platform, built solo.",
+  },
+  {
+    slug: "myco-larvae",
+    title: "Myco-Larvae",
+    kind: "Hybrid waste converter",
+    role: "Research & system design lead",
+    year: "2025",
+    summary:
+      "Black soldier fly larvae, fungi and IoT sensors working together to turn organic waste into feed and compost.",
+    tools: ["Bioconversion", "Mycology", "IoT sensing", "Pitching"],
+    cover: "/media/myco-larvae-1.svg",
+    media: [],
+    tint: "#F4E7C5",
+    challenge:
+      "Organic waste is usually landfilled or burned, even though it is a feedstock for animal feed and compost.",
+    process: [
+      "Led the literature review on black soldier fly larvae and fungal bioconversion.",
+      "Designed a hybrid system where IoT sensors monitor the conditions both organisms need.",
+      "Built and delivered the pitch presentation.",
+    ],
+    outcome: "Selected for the MSME Idea Hackathon.",
   },
   {
     slug: "oliva",
@@ -112,51 +185,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "A working SaaS ecosystem aimed at 400+ independent gyms, run under a signed 50/50 co-founder partnership.",
-  },
-  {
-    slug: "fitzone",
-    title: "FITZONE",
-    kind: "Membership platform",
-    role: "Full-stack engineer",
-    year: "2026",
-    summary:
-      "Membership, packages and payments for a gym, secured with Supabase Auth and Postgres row-level security.",
-    tools: ["React", "TypeScript", "Supabase", "PostgreSQL", "RLS", "Framer Motion"],
-    live: "https://fit-zone-7d3n.vercel.app",
-    cover: "/media/fitzone-1.jpg",
-    media: ["/media/fitzone-2.jpg", "/media/fitzone-3.jpg"],
-    mobile: "/media/fitzone-mobile.jpg",
-    tint: "#D4E6F1",
-    challenge:
-      "Members needed to browse packages, buy and renew memberships, and pay by UPI, while staff needed full control without exposing anyone else's data.",
-    process: [
-      "Modelled members, packages and payments in PostgreSQL with row-level security and role-based access.",
-      "Built a manual UPI payment-verification workflow that fits how small gyms actually take money.",
-      "Gave admins one dashboard for complete operational control.",
-    ],
-    outcome:
-      "A secure, typed, full-stack platform where members manage their own plans and owners see everything in one place.",
-  },
-  {
-    slug: "myco-larvae",
-    title: "Myco-Larvae",
-    kind: "Hybrid waste converter",
-    role: "Research & system design lead",
-    year: "2025",
-    summary:
-      "Black soldier fly larvae, fungi and IoT sensors working together to turn organic waste into feed and compost.",
-    tools: ["Bioconversion", "Mycology", "IoT sensing", "Pitching"],
-    cover: "/media/myco-larvae-1.svg",
-    media: [],
-    tint: "#F4E7C5",
-    challenge:
-      "Organic waste is usually landfilled or burned, even though it is a feedstock for animal feed and compost.",
-    process: [
-      "Led the literature review on black soldier fly larvae and fungal bioconversion.",
-      "Designed a hybrid system where IoT sensors monitor the conditions both organisms need.",
-      "Built and delivered the pitch presentation.",
-    ],
-    outcome: "Selected for the MSME Idea Hackathon.",
   },
 ];
 

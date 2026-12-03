@@ -27,7 +27,7 @@ export default function Preloader() {
 
     document.fonts?.ready.then(() => (parts.fonts = 1));
     Promise.all(
-      ["/media/elvara-1.jpg", "/media/nutritamil-1.jpg", "/media/portrait.png"].map(
+      ["/media/uyiriva-2.jpg", "/media/elvara-1.jpg", "/media/portrait.png"].map(
         (src) =>
           new Promise<void>((res) => {
             const i = new Image();
