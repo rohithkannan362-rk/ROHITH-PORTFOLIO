@@ -32,8 +32,8 @@ export const projects: Project[] = [
       "Turns the culture and sensitivity reports a hospital lab already produces into a live picture of antibiotic resistance: which drugs still work, where resistance is worst, and what to prescribe first.",
     tools: ["Python analytics engine", "React", "TypeScript", "CLSI M39 / WHO GLASS", "LLM assistant", "Vercel"],
     live: "https://uyiriva-amr.vercel.app",
-    cover: "/media/uyiriva-2.jpg",
-    media: ["/media/uyiriva-3.jpg", "/media/uyiriva-1.jpg"],
+    cover: "/media/uyiriva-cover.jpg",
+    media: ["/media/uyiriva-2.jpg", "/media/uyiriva-3.jpg"],
     mobile: "/media/uyiriva-mobile.jpg",
     tint: "#CFE8E0",
     challenge:
@@ -47,32 +47,6 @@ export const projects: Project[] = [
     ],
     outcome:
       "Routine lab data becomes timely local evidence in seconds instead of days, helping doctors, microbiologists, infection-control and stewardship teams make better antibiotic choices. Live on phone and desktop and tested on synthetic and real hospital data.",
-  },
-  {
-    slug: "fitzone",
-    category: "personal",
-    title: "FITZONE",
-    kind: "Gym management & payments platform",
-    role: "Full-stack engineer",
-    year: "2026",
-    summary:
-      "Member and admin portals, a full payment flow and automated fee reminders for a gym, built on Supabase and covered by 12 Playwright test suites.",
-    tools: ["React", "TypeScript", "Supabase Edge Functions", "PostgreSQL", "Tailwind CSS", "Playwright"],
-    live: "https://fit-zone-7d3n.vercel.app",
-    cover: "/media/fitzone-1.jpg",
-    media: ["/media/fitzone-2.jpg", "/media/fitzone-3.jpg"],
-    mobile: "/media/fitzone-mobile.jpg",
-    tint: "#D4E6F1",
-    challenge:
-      "Members needed to browse packages, buy and renew memberships, and pay by UPI, while staff needed full control without exposing anyone else's data.",
-    process: [
-      "Built member and admin portals with Supabase Auth (including OAuth), role-based routing and profile storage, backed by 11 versioned SQL migrations.",
-      "Implemented the payment flow: order creation, webhook handling, an atomic payment-success transaction and manual UPI verification, plus PDF receipts with jsPDF.",
-      "Wrote an automated fee-reminder engine on Supabase Edge Functions.",
-      "Wrote 12 Playwright end-to-end suites (auth, payments, admin verification, mobile, edge cases) and fixed production deep-link routing on Vercel.",
-    ],
-    outcome:
-      "A secure, typed, full-stack platform where members manage their own plans and owners see everything in one place.",
   },
   {
     slug: "nutritamil",
@@ -197,6 +171,33 @@ export const projects: Project[] = [
     ],
     outcome:
       "A showroom that lets a visitor understand the lignin-cellulose film, its indicator layer and its closed loop from agro-waste back to soil in a few minutes, without a lab.",
+  },
+  {
+    slug: "fitzone",
+    category: "freelance",
+    client: "FitZone gym",
+    title: "FitZone",
+    kind: "Gym management & payments platform",
+    role: "Freelance developer · client build",
+    year: "2026",
+    summary:
+      "Member and admin portals, a full payment flow and automated fee reminders for a gym, built on Supabase and covered by 12 Playwright test suites.",
+    tools: ["React", "TypeScript", "Supabase Edge Functions", "PostgreSQL", "Tailwind CSS", "Playwright"],
+    live: "https://fit-zone-7d3n.vercel.app",
+    cover: "/media/fitzone-1.jpg",
+    media: ["/media/fitzone-2.jpg", "/media/fitzone-3.jpg"],
+    mobile: "/media/fitzone-mobile.jpg",
+    tint: "#D4E6F1",
+    challenge:
+      "Members needed to browse packages, buy and renew memberships, and pay by UPI, while staff needed full control without exposing anyone else's data.",
+    process: [
+      "Built member and admin portals with Supabase Auth (including OAuth), role-based routing and profile storage, backed by 11 versioned SQL migrations.",
+      "Implemented the payment flow: order creation, webhook handling, an atomic payment-success transaction and manual UPI verification, plus PDF receipts with jsPDF.",
+      "Wrote an automated fee-reminder engine on Supabase Edge Functions.",
+      "Wrote 12 Playwright end-to-end suites (auth, payments, admin verification, mobile, edge cases) and fixed production deep-link routing on Vercel.",
+    ],
+    outcome:
+      "A secure, typed, full-stack platform where members manage their own plans and owners see everything in one place.",
   },
   {
     slug: "arsh-construction",

@@ -40,8 +40,8 @@ export const timeline: Milestone[] = [
   {
     when: "2026",
     title: "Freelance web developer",
-    place: "ELVARA, ARSH Construction and a developer portfolio",
-    text: "Cinematic, scroll-driven client websites with WebGL, GSAP and Lenis, shipped on Vercel.",
+    place: "ELVARA, FitZone, ARSH Construction and a developer portfolio",
+    text: "Client websites and platforms: WebGL showrooms, a gym membership and payments system, and cinematic scroll-driven sites.",
   },
   {
     when: "2026",

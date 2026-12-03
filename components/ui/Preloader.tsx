@@ -27,7 +27,7 @@ export default function Preloader() {
 
     document.fonts?.ready.then(() => (parts.fonts = 1));
     Promise.all(
-      ["/media/uyiriva-2.jpg", "/media/elvara-1.jpg", "/media/portrait.png"].map(
+      ["/media/uyiriva-cover.jpg", "/media/elvara-1.jpg", "/media/portrait.png"].map(
         (src) =>
           new Promise<void>((res) => {
             const i = new Image();

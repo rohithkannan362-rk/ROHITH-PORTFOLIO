@@ -32,11 +32,11 @@ export default function Freelance() {
             </Reveal>
           </div>
           <p className="muted max-w-[40ch] md:text-right">
-            Cinematic, scroll-driven websites designed, built and shipped for clients as an independent developer.
+            Websites and platforms designed, built and shipped for clients as an independent developer.
           </p>
         </header>
 
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ul className="grid gap-5 md:grid-cols-2 lg:gap-6">
           {freelanceProjects.map((p) => (
             <li key={p.slug} data-client-card className="h-full">
               <article className="glass group flex h-full flex-col p-2.5" style={{ borderRadius: 28 }}>
@@ -53,7 +53,7 @@ export default function Freelance() {
                     src={p.cover}
                     alt={`${p.title} website`}
                     fill
-                    sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 380px"
+                    sizes="(max-width: 768px) 92vw, 580px"
                     className="object-cover transition-transform duration-700 ease-[var(--ease-silk)] group-hover:scale-[1.04]"
                   />
                 </button>

@@ -64,7 +64,7 @@ export const experience: Role[] = [
     location: "Madurai, Tamil Nadu",
     period: "2026",
     summary:
-      "Design and build cinematic, scroll-driven websites for clients: a WebGL showroom for ELVARA, a construction-time-lapse site for ARSH Construction and a WebGL portfolio for a full-stack developer, all shipped on Vercel.",
+      "Design and build cinematic, scroll-driven websites for clients: a WebGL showroom for ELVARA, a membership and payments platform for FitZone gym, a construction-time-lapse site for ARSH Construction and a WebGL portfolio for a full-stack developer.",
     built: [],
     link: { href: "#freelance", label: "See the client work" },
     stack: ["React Three Fiber", "Three.js", "GSAP ScrollTrigger", "Lenis", "Vercel"],
