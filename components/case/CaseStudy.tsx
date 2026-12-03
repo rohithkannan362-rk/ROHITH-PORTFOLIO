@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { go } from "@/lib/transition";
 import { playTick } from "@/lib/sound";
 import type { Project } from "@/content/projects";
@@ -32,30 +32,12 @@ function Frame({ src, alt, ratio, sizes }: { src: string; alt: string; ratio: st
 
 export default function CaseStudy({ project: p, next }: { project: Project; next: Project }) {
   const root = useRef<HTMLDivElement>(null);
-  const nextRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
       gsap.from("[data-case-in]", { y: 40, opacity: 0, filter: "blur(10px)", stagger: 0.1, duration: 1.3, ease: "silk", delay: 0.3 });
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
         gsap.fromTo(el, { y: 50 }, { y: -50, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
-      });
-      let fired = false;
-      const ring = nextRef.current?.querySelector<SVGCircleElement>("[data-next-ring]");
-      ScrollTrigger.create({
-        trigger: nextRef.current,
-        start: "top bottom",
-        end: "bottom bottom",
-        onUpdate: (self) => {
-          if (ring) ring.style.strokeDashoffset = String(1 - self.progress);
-          if (self.progress > 0.995 && !fired) {
-            fired = true;
-            window.setTimeout(() => {
-              if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) go(`/work/${next.slug}`);
-              else fired = false;
-            }, 700);
-          }
-        },
       });
     },
     { scope: root, dependencies: [p.slug] },
@@ -157,27 +139,28 @@ export default function CaseStudy({ project: p, next }: { project: Project; next
           </section>
         )}
 
-        <section ref={nextRef} aria-label="Next project" className="relative flex min-h-[90svh] flex-col justify-end pb-16 wrap">
+        <section aria-label="Next project" className="pb-20 wrap">
           <a
             href={`/work/${next.slug}`}
-            data-cursor="Next"
             onClick={(e) => {
               e.preventDefault();
               playTick();
               go(`/work/${next.slug}`);
             }}
-            className="glass holo-edge group block p-6 sm:p-10"
+            className="glass group grid items-center gap-5 p-3 sm:grid-cols-[minmax(0,260px)_1fr_auto] sm:gap-8 sm:p-4"
+            style={{ borderRadius: 28 }}
           >
-            <div className="mb-6 flex items-center gap-4">
-              <svg viewBox="0 0 36 36" className="h-9 w-9 -rotate-90" aria-hidden>
-                <circle cx="18" cy="18" r="16" fill="none" stroke="var(--rule)" strokeWidth="1.5" />
-                <circle data-next-ring cx="18" cy="18" r="16" fill="none" stroke="var(--accent)" strokeWidth="1.5" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
-              </svg>
-              <span className="mono">Keep scrolling for the next project</span>
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px]">
+              <Image src={next.cover} alt="" fill sizes="(max-width: 640px) 90vw, 260px" unoptimized={next.cover.endsWith(".svg")} className="object-cover transition-transform duration-700 ease-[var(--ease-silk)] group-hover:scale-[1.05]" />
             </div>
-            <p className="display-1">
-              {next.title} <em className="muted">{next.kind.toLowerCase()}</em>
-            </p>
+            <div className="px-2 pb-2 sm:px-0 sm:pb-0">
+              <p className="mono muted">{p.category === "freelance" ? "Next client project" : "Next project"}</p>
+              <p className="h3 mt-2">{next.title}</p>
+              <p className="muted mt-1">{next.kind}</p>
+            </div>
+            <span aria-hidden className="mono hidden h-12 w-12 items-center justify-center rounded-full border transition-transform duration-500 group-hover:translate-x-1 sm:mr-4 sm:flex" style={{ borderColor: "var(--rule)" }}>
+              →
+            </span>
           </a>
         </section>
       </main>

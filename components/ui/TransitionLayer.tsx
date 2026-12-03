@@ -10,13 +10,8 @@ import { useStore } from "@/lib/store";
 /**
  * Two page transitions:
  *  - shared element: a project's image grows from its card into the case-study hero
- *  - silk curtain: a pastel sheet with a soft wave edge sweeps over the page
+ *  - a quick, quiet fade through the page background colour
  */
-/** A 7-point polygon: a wavy top edge (5 points, % from top) and a bottom edge. */
-function poly(top: number[], bottomLeft: number, bottomRight = bottomLeft) {
-  const xs = [0, 25, 50, 75, 100];
-  return `polygon(${xs.map((x, i) => `${x}% ${top[i]}%`).join(", ")}, 100% ${bottomRight}%, 0% ${bottomLeft}%)`;
-}
 
 export default function TransitionLayer() {
   const router = useRouter();
@@ -58,6 +53,8 @@ export default function TransitionLayer() {
       }
       busy.current = true;
       const reduced = useStore.getState().reduced;
+      // a cursor label such as "Next" or "Open" should not float over the transition
+      useStore.getState().setCursor("default");
       getLenis()?.stop();
 
       if (opts?.from && opts.image && shared.current && !reduced) {
@@ -81,20 +78,10 @@ export default function TransitionLayer() {
         return;
       }
 
-      // Silk curtain transition
+      // Fade through the background colour
       const c = curtain.current!;
-      gsap.set(c, { display: "block" });
-      if (!reduced) {
-        gsap.set(c, { opacity: 1, clipPath: poly([100, 100, 100, 100, 100], 100) });
-        await gsap.to(c, {
-          keyframes: [
-            { clipPath: poly([48, 38, 44, 34, 42], 100), duration: 0.45, ease: "power2.in" },
-            { clipPath: poly([0, 0, 0, 0, 0], 100), duration: 0.45, ease: "power2.out" },
-          ],
-        });
-      } else {
-        await gsap.fromTo(c, { opacity: 0, clipPath: "none" }, { opacity: 1, duration: 0.25 });
-      }
+      gsap.set(c, { display: "block", opacity: 0 });
+      await gsap.to(c, { opacity: 1, duration: reduced ? 0.2 : 0.35, ease: "power2.out" });
       router.push(target, { scroll: false });
       await waitForRoute(target);
       getLenis()?.start();
@@ -106,16 +93,7 @@ export default function TransitionLayer() {
           if (!getLenis()) el.scrollIntoView();
         }
       }
-      if (!reduced) {
-        await gsap.to(c, {
-          keyframes: [
-            { clipPath: poly([0, 0, 0, 0, 0], 62, 58), duration: 0.45, ease: "power2.in" },
-            { clipPath: poly([0, 0, 0, 0, 0], 0), duration: 0.45, ease: "power2.out" },
-          ],
-        });
-      } else {
-        await gsap.to(c, { opacity: 0, duration: 0.25 });
-      }
+      await gsap.to(c, { opacity: 0, duration: reduced ? 0.2 : 0.5, delay: 0.05, ease: "power2.inOut" });
       gsap.set(c, { display: "none" });
       busy.current = false;
     });
@@ -128,10 +106,7 @@ export default function TransitionLayer() {
         ref={curtain}
         aria-hidden
         className="fixed inset-0 z-[75] hidden"
-        style={{
-          background:
-            "radial-gradient(80% 60% at 20% 30%, var(--blush), transparent 60%), radial-gradient(70% 60% at 85% 70%, var(--lavender), transparent 60%), radial-gradient(60% 50% at 60% 20%, var(--sky), transparent 60%), var(--bg)",
-        }}
+        style={{ background: "var(--bg)" }}
       />
       <div ref={shared} aria-hidden className="fixed z-[74] hidden overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
