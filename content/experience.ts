@@ -11,6 +11,7 @@ export type Role = {
   impact?: { value: string; label: string }[];
   stack: string[];
   tags: string[];
+  link?: { href: string; label: string };
 };
 
 export const experience: Role[] = [
@@ -63,21 +64,9 @@ export const experience: Role[] = [
     location: "Madurai, Tamil Nadu",
     period: "2026",
     summary:
-      "Design and build cinematic, scroll-driven websites for clients, from WebGL product showrooms to studio sites, shipped on Vercel.",
-    built: [
-      {
-        title: "ELVARA",
-        text: "A scroll-driven 3D WebGL showroom (React Three Fiber, Three.js, GSAP, Lenis) for a compostable food-packaging film made from agricultural waste that changes colour as food spoils.",
-      },
-      {
-        title: "ARSH Construction",
-        text: "A cinematic website for an architecture and design-build firm (est. 2005), with a 180-frame scroll-driven construction time-lapse, a project film reel and a portfolio gallery using GSAP ScrollTrigger and Lenis.",
-      },
-      {
-        title: "Developer portfolio",
-        text: "A WebGL portfolio with a Three.js particle sculpture, an adaptive 1080p / 1440p / 4K hero video and scroll-driven animation.",
-      },
-    ],
+      "Design and build cinematic, scroll-driven websites for clients: a WebGL showroom for ELVARA, a construction-time-lapse site for ARSH Construction and a WebGL portfolio for a full-stack developer, all shipped on Vercel.",
+    built: [],
+    link: { href: "#freelance", label: "See the client work" },
     stack: ["React Three Fiber", "Three.js", "GSAP ScrollTrigger", "Lenis", "Vercel"],
     tags: ["Client work", "WebGL", "Scroll storytelling"],
   },

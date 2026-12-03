@@ -54,6 +54,12 @@ export default function Experience() {
                   </li>
                 ))}
               </ul>
+              {r.link && (
+                <a href={r.link.href} className="btn glass-sm mt-7 px-[18px] py-[10px] text-[14px]">
+                  {r.link.label}
+                  <span aria-hidden>↓</span>
+                </a>
+              )}
             </div>
 
             {/* Impact */}
@@ -69,6 +75,7 @@ export default function Experience() {
             )}
 
             {/* Case study */}
+            {r.built.length > 0 && (
             <div data-exp-card className="glass p-6 sm:p-9 lg:p-10">
               <p className="mono muted">{r.caseTitle ? "Case study" : "Client work"}</p>
               {r.caseTitle && <h4 className="h3 mt-3 max-w-[30ch]">{r.caseTitle}</h4>}
@@ -114,6 +121,7 @@ export default function Experience() {
                 </ul>
               </div>
             </div>
+            )}
           </article>
         ))}
         </div>

@@ -8,7 +8,7 @@ import { scene } from "@/lib/sceneState";
 import { useStore } from "@/lib/store";
 import { go } from "@/lib/transition";
 import { playTick } from "@/lib/sound";
-import { projects } from "@/content/projects";
+import { personalProjects as projects } from "@/content/projects";
 import { ANCHORS, GLASS_PRELUDE, OUTPUT, shared } from "./world";
 import { damp, near, v3 } from "./palette";
 
@@ -171,6 +171,7 @@ export default function Garden() {
   const group = useRef<Group>(null);
   const textures = useTexture(projects.map((p) => p.cover));
   const ring = useRef({ rot: 0 });
+  const after = useRef<HTMLElement | null>(null);
   const w = useRef(0);
   const halo = useMemo(
     () =>
@@ -198,7 +199,14 @@ export default function Garden() {
     const g = group.current;
     if (!g) return;
     const dt = Math.min(delta, 0.05);
-    w.current = damp(w.current, scene.mode === "home" ? near(scene.c, 2.5, 0.95) : 0, 4, dt);
+    // the client-work section follows the garden in the page: let the ring bow out as it scrolls in
+    if (!after.current?.isConnected) after.current = document.getElementById("freelance");
+    let leave = 1;
+    if (after.current) {
+      const H = window.innerHeight;
+      leave = Math.min(1, Math.max(0, (after.current.getBoundingClientRect().top - H * 0.25) / (H * 0.55)));
+    }
+    w.current = damp(w.current, scene.mode === "home" ? near(scene.c, 2.5, 0.95) * leave : 0, 4, dt);
     g.visible = w.current > 0.01;
     if (!g.visible) return;
     const target = -scene.workProgress * STEP * (N - 1);

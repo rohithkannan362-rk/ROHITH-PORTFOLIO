@@ -30,7 +30,7 @@ export const site = {
     focus: ["AI-native GTM & outbound", "B2B lead generation", "Full-stack product engineering", "Health-tech & applied AI"],
   },
   stats: [
-    { value: 7, label: "Products shipped" },
+    { value: 6, label: "Personal products" },
     { value: 3, label: "Client builds" },
     { value: 13, label: "Market segments sized" },
   ],

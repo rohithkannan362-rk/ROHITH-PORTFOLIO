@@ -10,7 +10,8 @@ import { site } from "@/content/site";
 const LINKS = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "work", label: "Selected work" },
+  { id: "work", label: "Personal projects" },
+  { id: "freelance", label: "Freelance work" },
   { id: "skills", label: "Skills" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },

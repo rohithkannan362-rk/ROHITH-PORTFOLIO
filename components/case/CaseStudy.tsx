@@ -68,7 +68,7 @@ export default function CaseStudy({ project: p, next }: { project: Project; next
           <div className="grid-12 items-center gap-y-10">
             <div className="col-span-12 lg:col-span-5">
               <p data-case-in className="glass-sm mono mb-6 inline-flex px-4 py-2">
-                {p.kind} · {p.year}
+                {p.category === "freelance" ? `Client work · ${p.client}` : p.kind} · {p.year}
               </p>
               <Reveal as="h1" className="display-1" type="chars" blur on="scroll">
                 {p.title}
@@ -82,8 +82,8 @@ export default function CaseStudy({ project: p, next }: { project: Project; next
                     Visit live site
                   </a>
                 )}
-                <button type="button" className="btn glass-sm" onClick={() => go("/#work")}>
-                  All projects
+                <button type="button" className="btn glass-sm" onClick={() => go(p.category === "freelance" ? "/#freelance" : "/#work")}>
+                  {p.category === "freelance" ? "All client work" : "All projects"}
                 </button>
               </div>
             </div>

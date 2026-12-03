@@ -10,6 +10,10 @@ export type Project = {
   cover: string;
   media: string[];
   mobile?: string;
+  /** personal product, or client work built as a freelancer */
+  category: "personal" | "freelance";
+  /** the client, for freelance work */
+  client?: string;
   tint: string; // pastel used for the hover glow and case-study accents
   challenge: string;
   process: string[];
@@ -19,6 +23,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "uyiriva",
+    category: "personal",
     title: "Uyiriva",
     kind: "Hospital AMR surveillance",
     role: "Founder & full-stack engineer",
@@ -44,31 +49,8 @@ export const projects: Project[] = [
       "Routine lab data becomes timely local evidence in seconds instead of days, helping doctors, microbiologists, infection-control and stewardship teams make better antibiotic choices. Live on phone and desktop and tested on synthetic and real hospital data.",
   },
   {
-    slug: "elvara",
-    title: "ELVARA",
-    kind: "Material innovation showroom",
-    role: "Freelance developer · client build",
-    year: "2026",
-    summary:
-      "A compostable food film made from agricultural waste that changes colour as food spoils, presented as a scroll-driven, interactive showroom.",
-    tools: ["Biomaterials research", "WebGL", "Scroll storytelling", "Data visualisation"],
-    live: "https://elvara007.vercel.app/",
-    cover: "/media/elvara-1.jpg",
-    media: ["/media/elvara-2.jpg", "/media/elvara-3.jpg"],
-    mobile: "/media/elvara-mobile.jpg",
-    tint: "#CFE3D6",
-    challenge:
-      "Plastic packaging protects food for days and then outlives it by centuries, while failing to tell anyone when the food inside has actually turned. Explaining a three-layer biopolymer with a pH-responsive indicator to brands and investors usually takes a lab visit.",
-    process: [
-      "Framed the material around two jobs: return to the soil in about 90 days, and signal freshness with a natural anthocyanin indicator that shifts from purple to green as spoilage amines raise the pH.",
-      "Grounded the story in India-specific data: plastic packaging waste, supply-chain food loss and the ban on single-use plastics under 120 µm.",
-      "Built the showroom as a sequence of hands-on moments: a 90-day versus five-century decomposition clock, a film you can drag and ripple, and a freshness strip you can slide through 72 hours.",
-    ],
-    outcome:
-      "A showroom that lets a visitor understand the lignin-cellulose film, its indicator layer and its closed loop from agro-waste back to soil in a few minutes, without a lab.",
-  },
-  {
     slug: "fitzone",
+    category: "personal",
     title: "FITZONE",
     kind: "Gym management & payments platform",
     role: "Full-stack engineer",
@@ -94,6 +76,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nutritamil",
+    category: "personal",
     title: "NutriTamil AI",
     kind: "AI nutrition coach",
     role: "Founder & CTO",
@@ -119,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     slug: "adolescent-health",
+    category: "personal",
     title: "Adolescent Health 360",
     kind: "AI clinical screening platform",
     role: "Sole technical founder",
@@ -144,6 +128,7 @@ export const projects: Project[] = [
   },
   {
     slug: "myco-larvae",
+    category: "personal",
     title: "Myco-Larvae",
     kind: "Hybrid waste converter",
     role: "Research & system design lead",
@@ -165,6 +150,7 @@ export const projects: Project[] = [
   },
   {
     slug: "oliva",
+    category: "personal",
     title: "OLIVA",
     kind: "Gym management SaaS",
     role: "Co-founder & engineer",
@@ -186,10 +172,93 @@ export const projects: Project[] = [
     outcome:
       "A working SaaS ecosystem aimed at 400+ independent gyms, run under a signed 50/50 co-founder partnership.",
   },
+  {
+    slug: "elvara",
+    category: "freelance",
+    client: "ELVARA",
+    title: "ELVARA",
+    kind: "Material innovation showroom",
+    role: "Freelance developer · client build",
+    year: "2026",
+    summary:
+      "A compostable food film made from agricultural waste that changes colour as food spoils, presented as a scroll-driven, interactive showroom.",
+    tools: ["Biomaterials research", "WebGL", "Scroll storytelling", "Data visualisation"],
+    live: "https://elvara007.vercel.app/",
+    cover: "/media/elvara-1.jpg",
+    media: ["/media/elvara-2.jpg", "/media/elvara-3.jpg"],
+    mobile: "/media/elvara-mobile.jpg",
+    tint: "#CFE3D6",
+    challenge:
+      "Plastic packaging protects food for days and then outlives it by centuries, while failing to tell anyone when the food inside has actually turned. Explaining a three-layer biopolymer with a pH-responsive indicator to brands and investors usually takes a lab visit.",
+    process: [
+      "Framed the material around two jobs: return to the soil in about 90 days, and signal freshness with a natural anthocyanin indicator that shifts from purple to green as spoilage amines raise the pH.",
+      "Grounded the story in India-specific data: plastic packaging waste, supply-chain food loss and the ban on single-use plastics under 120 µm.",
+      "Built the showroom as a sequence of hands-on moments: a 90-day versus five-century decomposition clock, a film you can drag and ripple, and a freshness strip you can slide through 72 hours.",
+    ],
+    outcome:
+      "A showroom that lets a visitor understand the lignin-cellulose film, its indicator layer and its closed loop from agro-waste back to soil in a few minutes, without a lab.",
+  },
+  {
+    slug: "arsh-construction",
+    category: "freelance",
+    client: "ARSH Construction, Madurai",
+    title: "ARSH Construction",
+    kind: "Architecture & design-build website",
+    role: "Freelance developer · client build",
+    year: "2026",
+    summary:
+      "A cinematic website for an architecture and design-build firm founded in 2005, told as a building rising from bare ground to a finished home.",
+    tools: ["GSAP ScrollTrigger", "Lenis", "Scroll-driven frames", "Responsive design", "Vercel"],
+    live: "https://construction-mu-ashen.vercel.app/",
+    cover: "/media/arsh-construction-1.jpg",
+    media: ["/media/arsh-construction-2.jpg"],
+    mobile: "/media/arsh-construction-mobile.jpg",
+    tint: "#EBD9B8",
+    challenge:
+      "A Madurai firm with 20 years, 250+ projects and three design awards needed a site that felt as considered as its buildings, and that explained its process to families and institutions choosing a builder.",
+    process: [
+      "Structured the story in four chapters (the ground, the frame, the envelope, the life), each tied to a stage of the firm's process.",
+      "Built a 180-frame scroll-driven construction time-lapse with a live \"site log\" day counter, plus a project film reel and a portfolio gallery, using GSAP ScrollTrigger and Lenis.",
+      "Laid out services, team and contact details so a visitor can go from first impression to \"Start a project\" in a few scrolls, on phone and desktop.",
+    ],
+    outcome:
+      "A fast, cinematic site, deployed on Vercel, that shows the firm's work and track record and turns visitors into project enquiries.",
+  },
+  {
+    slug: "mathesh-portfolio",
+    category: "freelance",
+    client: "Matheshwaran A S",
+    title: "Developer Portfolio",
+    kind: "WebGL portfolio for a full-stack developer",
+    role: "Freelance developer · client build",
+    year: "2026",
+    summary:
+      "A dark, cinematic portfolio for a full-stack and AI product engineer, with a Three.js particle sculpture, an adaptive hero video and scroll-driven animation.",
+    tools: ["Three.js", "React Three Fiber", "GSAP", "Adaptive video", "Vercel"],
+    live: "https://mathesh-portfolio-gold.vercel.app",
+    cover: "/media/mathesh-portfolio-1.jpg",
+    media: ["/media/mathesh-portfolio-2.jpg"],
+    mobile: "/media/mathesh-portfolio-mobile.jpg",
+    tint: "#D9D2C2",
+    challenge:
+      "A computer-science student looking for SDE roles needed a portfolio that stood out to recruiters in the first few seconds, while still presenting projects, skills and experience clearly.",
+    process: [
+      "Opened with a full-screen hero video that serves 1080p, 1440p or 4K depending on the screen.",
+      "Built a Three.js particle sculpture and scroll-driven sections for about, skills, projects and journey.",
+      "Kept the content scannable for recruiters: live-project, internship and CGPA highlights, a skills wall and a one-click résumé.",
+    ],
+    outcome:
+      "A memorable, recruiter-ready portfolio shipped on Vercel that works on phone and desktop.",
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+export const personalProjects = projects.filter((p) => p.category === "personal");
+export const freelanceProjects = projects.filter((p) => p.category === "freelance");
+/** the next project in the same group, so personal and client work stay separate */
 export const nextProject = (slug: string) => {
-  const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
+  const p = getProject(slug);
+  const list = p?.category === "freelance" ? freelanceProjects : personalProjects;
+  const i = list.findIndex((x) => x.slug === slug);
+  return list[(i + 1) % list.length];
 };

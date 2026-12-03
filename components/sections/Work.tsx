@@ -8,7 +8,7 @@ import { scene } from "@/lib/sceneState";
 import { go } from "@/lib/transition";
 import { playTick } from "@/lib/sound";
 import { scrollToTarget } from "@/lib/lenis";
-import { projects } from "@/content/projects";
+import { personalProjects as projects } from "@/content/projects";
 import Reveal from "@/components/ui/Reveal";
 
 /**
@@ -67,7 +67,7 @@ export default function Work() {
       <div ref={pin} className="relative flex h-[100svh] flex-col justify-between pt-20 pb-4 wrap sm:pt-24 sm:pb-6">
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="mono muted mb-4">Selected work · {String(projects.length).padStart(2, "0")} products</p>
+            <p className="mono muted mb-4">Personal projects · {String(projects.length).padStart(2, "0")} products</p>
             <Reveal as="h2" id="work-title" className="display-1">
               Things I&rsquo;ve <em>grown</em>
             </Reveal>
